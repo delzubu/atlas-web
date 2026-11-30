@@ -22,8 +22,12 @@ This website documents Atlas; it does not provision accounts or offer a public s
 ## Open Atlas in your browser
 
 1. Open the launcher and choose the sign-in option configured for your instance.
-2. Open Workspace. If an app is missing, ask your administrator whether it is installed and whether your account has access.
+2. Open Workspace from **Tools** on Atlas home. If an app is missing, ask your administrator whether it is installed and whether your account has access.
 3. Select an existing project or create a small project with writer access. You can start empty or from a template.
+
+Select the app name in the top bar to open the **Atlas menu**. On a narrow screen, select the Atlas mark. Use the menu to return to **Atlas home**, switch to a recent tool or use the current app’s New, Open or settings commands where available. Select **?** or press **F1** for in-app Help and the link to the web guide.
+
+When reporting a problem, include the version shown next to the app name. On a narrow screen, look in the Atlas menu. Atlas home also shows tool versions when available.
 
 ## Choose and connect an agent
 
@@ -36,7 +40,7 @@ Atlas is model-agnostic, not a model subscription. Use a compatible client with 
 | Other MCP clients | Obtain the instance's Streamable HTTP connection and authentication details; verify the client's OAuth and tool support. |
 | Atlas Assistant | Open the panel if configured; use the hosted agent and toolkits available in your instance. |
 
-The [plugin documentation](https://github.com/delzubu/atlas-core/tree/main/plugins) describes the ChatGPT and Claude Code packaging routes for operators. Client and subscription support varies; a plugin or endpoint definition does not guarantee that a particular client can perform write actions. Ask the administrator for the configuration appropriate to your deployment, not a connection belonging to a different instance.
+Ask your administrator for the plugin or connection configured for your instance. Check which actions your client and subscription support. The Atlas Suite marketplace documents the ChatGPT and Claude Code packaging and installation routes for operators. [Atlas Suite marketplace](https://github.com/delzubu/atlas-plugin)
 
 Start with a read-only request: ask the agent to list the projects it can access and read a known file. Then try a small edit in a project where you have write access. Do not give the agent storage-account credentials.
 

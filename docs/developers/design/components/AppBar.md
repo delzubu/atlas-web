@@ -8,16 +8,25 @@ nav_exclude: true
 
 # AppBar
 
-[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/components/AppBar.md)
+[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee/docs/design/components/AppBar.md)
 
 AppBar is the single 40px ink line of global chrome at the top of every Atlas app. It replaces the floating "Atlas / App" anchor, the panel-launcher button and the 64–108px content insets they forced.
 
 ## Anatomy (left to right)
 1. **Rail toggle** (`[`): collapses or expands the Navigator. On phone it becomes ☰ and opens the Navigator overlay.
-2. **Atlas mark + app name**: opens the existing app-switcher popup (`atlas-suite-menu` contents unchanged).
+2. **Atlas mark, app name and version** open the **Atlas menu**. The build reads the project’s `VERSION` via `atlasVersion()` from `@atlas/app-suite/vite-version`. Show the version after the name in 12px regular `on-chrome-muted`, with tabular numerals and the tooltip “Version X.Y.Z (project)”. Below 768px the menu heading carries the name and version. Omit the version if it is unavailable in the build.
 3. **Breadcrumb**: the path of the current item, in `ui` and `muted`, with the last segment in `fg`. It truncates from the left, and each segment is a link. The app supplies it.
 4. **Search field** (flex, max 360px): a button styled as an input ("Search or run a command…  ⌘K"). It opens the existing command palette.
 5. **Trailing slot**: the work status (a dot plus a word: "2 unsaved changes", "Saving…", "Search failed"; shown only when there is something to say) the help button (`?`, F1; shown by apps that have help pages, see [Help]({{ site.baseurl }}{% link docs/developers/design/components/Help.md %})) and the account button (initials; menu: who, Atlas home, Sign out). There is no theme toggle, because Atlas has one light theme.
+
+## The Atlas menu
+
+The menu is a single column. At 720px viewport height the design calls for all entries to fit without scrolling.
+
+1. **Go to** starts with **Atlas home**, followed by up to three recent tools across editions. Show the newest first, filtered to tools the person may use and excluding the current app. With no history, use catalog order. Each tool’s description is its tooltip. Atlas home lists all available tools. Each app records its own opening through its backend in the person’s Atlas preferences.
+2. **App commands** sit under a heading with the app name and version. Each app supplies the entries and order with `useSuiteMenu`. Typical entries are New, Open and Configure for the app’s documents. An app with a known build version can show the heading on its own.
+
+The AppBar’s search field opens the command palette (Ctrl K or ⌘K). The help button (F1) opens Help, which includes the **Atlas guide ↗** link. Its address comes from the instance’s `help_site` setting and defaults to this site. Put item or selection commands at the item, with access through the palette as well. Keep pinned favourites in the command dock. [Command placement]({{ site.baseurl }}{% link docs/developers/design/ui_design.md %}#commands-where-they-live)
 
 ## Rules
 - Height `appbar-h` (40px), ground `chrome-ink`, text `on-chrome` (secondary `on-chrome-muted`), a 24px mark and a 15px semibold app name. It is the page's frame: it has weight so the white page below can stay quiet.

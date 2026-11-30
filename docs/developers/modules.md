@@ -12,6 +12,8 @@ nav_order: 2
 | Atlas Hobby | Map, Mapper, Study, Languages, and NPC, plus shared learning components. |
 | Atlas Work | Causal, UML, Stakeholders, and Oppos. |
 
+The Atlas Suite marketplace builds the ChatGPT and Claude Code packages for a deployment. It reads canonical skills from selected Core, Hobby and Work releases. [Marketplace source and build instructions](https://github.com/delzubu/atlas-plugin)
+
 ## Shared packages
 
 - The catalog describes apps and their capabilities. The Python and web layers read from the same catalog.

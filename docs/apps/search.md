@@ -21,7 +21,21 @@ Your administrator configures shared database connections. Use Knowledge base to
 
 With Search writer access, open **Statistics**, select a writable document dataset and choose **Add documents…** to queue pasted text, an upload, a web page or a Confluence source. An authorised `search-intake` worker processes the job. Watch its status in Search.
 
-From the command line, sign in with `search-intake login`, then run `search-intake intake --database <database> <dataset> <source>` to add and process a source. For a Code dataset, give it a local Python file or folder. Naming the database distinguishes datasets with the same name. For code, **Statistics** shows modules, classes, functions and unresolved references. [Indexing CLI guide](https://github.com/delzubu/atlas-core/blob/core-v1.2.0/apps/search/intake/AGENTS.md)
+From the command line, sign in with `search-intake login`, then run `search-intake intake --database <database> <dataset> <source>` to add and process a source. For a Code dataset, give it a local Python file or folder. Naming the database distinguishes datasets with the same name. For code, **Statistics** shows modules, classes, functions and unresolved references. [Indexing CLI guide](https://github.com/delzubu/atlas-core/blob/core-v1.3.2/apps/search/intake/AGENTS.md)
+
+### Reindex part of a local document tree
+
+If you indexed a folder as a tree, use `--base-path` with that original root when you add a file or reindex a subfolder.
+
+```text
+search-intake intake --database <database> <dataset> "library/Reports/brief.pdf" --base-path "library"
+```
+
+Search uses `Reports/brief.pdf` as the document address, just as it would in a full run over `library`. The command processes only the supplied file or subfolder. Run `--prune` with the root itself as the source. Entries previously indexed with shorter addresses remain in the index. This option applies to local document files and folders.
+
+### Refresh similarity links
+
+When Search writes new passage embeddings, it updates the similarity links for the passages just embedded. The links show as **partial** because older passages may still point to their previous closest matches. To recalculate passage links across every dataset in the database, run `search-intake embed --database <database> <dataset> --rebuild-links`. Add `--metadata` to rebuild links between metadata names instead.
 
 ## Configure a shared database
 

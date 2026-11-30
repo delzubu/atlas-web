@@ -32,6 +32,8 @@ Use `ATLAS_INSTANCE` for new setups. `ATLAS_PROFILE` is a legacy alias supported
 
 The provider writes the root and app-level `.env.<instance>` files before validation or deployment. To refresh settings independently, run the provider from the project checkout with `materialize -Instance <instance> -Project .`. Change a generated setting in the encrypted store, then materialise it again. After a deploy, the provider records newly discovered values back into the store. Review and commit the encrypted changes there.
 
+To use your own web guide, set an HTTPS address for **Atlas guide (web address)** in Identity’s administration settings or supply `ATLAS_HELP_SITE` as the deployment default. The link appears in the in-app Help window.
+
 ## Validate the selected project
 
 From the Core or edition checkout, replace `<instance>` with your instance name.
@@ -50,6 +52,8 @@ Follow `INSTALL.md` and `devops/DEPLOY.md` in the Core repository for the full s
 
 Follow the Core deployment guide for the upgrade. Run `atlas-admin bootstrap` again when a release adds Identity storage containers, as Core 1.1.2 does for temporary Search connections. Bootstrap is safe to rerun. Identity can also create a missing known container on first use. Seed the updated Core library to make the release’s playbooks available.
 
+Core 1.2.1 enables automatic expiry for self-registered OAuth clients in new client stores. For an existing Cosmos DB `oauth_clients` container, set **Time to Live** to **On (no default)**. Run `atlas-admin client expire-dcr` to review the backfill, then add `--apply` to give older self-registered clients their lifetime. [Identity operator reference](https://github.com/delzubu/atlas-core/blob/core-v1.3.2/apps/identity/api/README.md)
+
 For Search in Core 1.2.0, configure the shared inference service and available models in Identity under **Administration → Settings**. Move inference settings from existing database connections before saving those connections in the new UI. If your deployment uses doc-indexer for reranking, import its updated `ui_rerank` workflow to support per-database model selection. Run `search-intake worker` on an authorised computer to process queued indexing jobs. [Core upgrade and inference details](https://github.com/delzubu/atlas-core/pull/36)
 
 ## Add Hobby or Work
@@ -60,3 +64,7 @@ For Search in Core 1.2.0, configure the shared inference service and available m
 4. Grant the users access to the new apps. Follow the edition’s library-seeding instructions to make its playbooks and templates available, then verify the apps through the launcher.
 
 Updates to one edition deploy from that edition. A Core release does not trigger an edition rebuild or deploy. Refresh the edition’s Core packages deliberately when you need a newer release.
+
+Set `ATLAS_DEPLOY_APPS` in the edition’s instance settings to deploy a subset of its apps. For example, `mapper,npc` selects those two Hobby apps. Leave it empty to deploy all apps in the edition. If you drop a previously registered app, deactivate it in **Administration → Modules** and remove its old static files. [Edition deployment options](https://github.com/delzubu/atlas-hobby/blob/v1.1.1/devops/DEPLOY.md)
+
+Build or install the ChatGPT and Claude Code plugins separately using the marketplace profile for your deployment. After changing which apps are deployed, check the profile’s app inventory before building the packages. [Atlas Suite marketplace](https://github.com/delzubu/atlas-plugin)

@@ -17,4 +17,6 @@ Hobby brings together tools for worldbuilding, tabletop campaigns, and personal 
 - [NPC]({{ site.baseurl }}{% link docs/apps/npc.md %}) · Manage characters and groups for tabletop campaigns.
 - [Study]({{ site.baseurl }}{% link docs/apps/study.md %}) · Turn source material into learning paths and tests.
 
+For indexed research sources, use the [Search app in Core]({{ site.baseurl }}{% link docs/apps/search.md %}).
+
 Explore [Hobby playbooks]({{ site.baseurl }}{% link docs/playbooks/hobby.md %}) and [project templates]({{ site.baseurl }}{% link docs/playbooks/templates.md %}#hobby) for workflows that use these tools.

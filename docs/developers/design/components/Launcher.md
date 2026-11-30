@@ -8,7 +8,7 @@ nav_exclude: true
 
 # Launcher (the start page)
 
-[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/components/Launcher.md)
+[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee/docs/design/components/Launcher.md)
 
 The launcher at `/apps/atlas/` is the first screen of Atlas and the start tab of the installed app. It answers three questions, in this order, and the cheapest answer renders first:
 
@@ -107,7 +107,7 @@ The local date as "Thursday 30 October" in `title` (20/26, `fg`). Below it, the 
 - **Heading:** the eyebrow "Tools".
 - **Rows:** one row per tool the account has. Each row has:
   - a 28px `surface-2` tile (`radius-md`) holding the tool glyph, 20px, in `fg`
-  - the label (`ui`)
+  - the label (`ui`) followed by the deployed version when available (`meta`, `muted`, tabular numerals). Core tools use the launcher’s version. Edition tools use the version registered by their deployment in `/api/me/config` (`module_versions`).
   - a chevron `›` in `muted`
   - A tool that is not set up keeps its status badge ("Not configured").
 - **Two densities**, chosen by the page's state (see First run):

@@ -11,7 +11,7 @@ Use Knowledge base (KB) to organise articles with fields such as timeframe, tags
 
 ## How to use Knowledge base
 
-1. In KB Explorer, choose **Open knowledge base…** and select a workspace or Git repository. With write access, you can create an empty knowledge base in a workspace.
+1. In the Atlas menu, choose **Open knowledge base…** and select a workspace or Git repository. With write access, use **New knowledge base** to start one in a workspace.
 2. Browse **Files** for the articles, **Timeline** for dated material, or **Graph** for relationships. Use filters such as tags, location and timeframe.
 3. Create or edit an article, then open **Review & commit** to apply staged edits. Add a timeframe or tags when you want an article to be discoverable through those filters.
 

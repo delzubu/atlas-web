@@ -33,6 +33,8 @@ In the edition checkout, activate the Python environment you want to use and run
 
 If Core packages are absent, `atlas-core-resolve` uses the newest published release. Otherwise it uses the installed packages, subject to the minimum in `testing/suites.json` and the latest major version. Use `./devops/dev-install.ps1 -RefreshCore` when you want to refresh a release-based setup. Set `ATLAS_CORE_PATH` only if you deliberately want to develop against a Core checkout, for example to test a shared-package change before release.
 
+Hobby and Work 1.1 declare Core 1.3.0 as their minimum. Refresh an older release-based setup before building or deploying those editions.
+
 For an edition, `atlas-test --manifest testing/suites.json --runner pytest` or `--runner npm` runs the manifest’s suites. If you run `npm ci` manually in an edition, follow it with `atlas-core-resolve ensure --project . --npm-only` to restore Core’s unsaved npm packages.
 
 ## After pulling changes

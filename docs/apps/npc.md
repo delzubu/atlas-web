@@ -11,7 +11,7 @@ Use NPC to keep character and group sheets for a Dungeons & Dragons campaign. Ma
 
 ## How to use NPC
 
-1. Open your campaign register. Create a person or group, or import a canon entry as of an in-world date.
+1. In the Atlas menu, choose **New NPC register** or **Open another register…**. In the register, create a person or group, or import a canon entry as of an in-world date.
 2. Use the sheet to edit sections such as description, history, statistics, relationships and plans. The campaign version can evolve alongside the canon entry.
 3. After a session, record appearances and changes, or advance plans and faction clocks between sessions. Use the register views to inspect the cast and its relationships.
 

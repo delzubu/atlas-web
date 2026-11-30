@@ -11,7 +11,7 @@ Use Stakeholders to link people and organisations from a shared registry to a pr
 
 ## How to use Stakeholders
 
-1. Open or create a project register. When adding a person, search the shared registry if you have access and reuse the existing record.
+1. In the Atlas menu, choose **New stakeholder register** or **Open another register…**. When adding a person, search the shared registry if you have access and reuse the existing record.
 2. Set the person’s role, responsibilities, power, interest and engagement for this project. Add reporting lines and dated observations as needed.
 3. Use the matrix, org chart and engagement views to review the project’s relationships. Use survey responses and observations when preparing a communication brief.
 

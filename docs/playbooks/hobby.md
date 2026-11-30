@@ -88,7 +88,7 @@ Playbook ID `rpg-research-model-output`.
 ### Research a D&D topic
 {: #dnd-research-topic }
 
-Frame a Greyhawk question with the agent. It gathers sources and records findings by topic, with gaps and disagreements marked.
+Frame a Greyhawk question with the agent. It gathers sources and records findings by topic, with gaps and disagreements marked. For indexed sources, the playbook uses [Core Search]({{ site.baseurl }}{% link docs/apps/search.md %}).
 
 Playbook ID `dnd-research-topic`.
 

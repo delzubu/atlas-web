@@ -11,7 +11,7 @@ Use Mapper to lay out roads, terrain, buildings, and other features with reusabl
 
 ## How to use Mapper
 
-1. Open a map from the picker or follow an Atlas link to it. A map lives in a Workspace project.
+1. In the Atlas menu, choose **New map** or **Open map…**, or follow an Atlas link to an existing map. A map lives in a Workspace project.
 2. Select an object in the navigator and use the inspector to see its details. Enter **Edit mode** to add or change objects.
 3. Use the library and template tools to build up the map, then render it as a PNG or export it as DXF.
 

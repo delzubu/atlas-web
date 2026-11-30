@@ -11,7 +11,7 @@ Use Causal to model how variables influence each other, including effects that t
 
 ## How to use Causal
 
-1. Add quantities as variables and mark the outcomes you care about. Add policy levers for the actions someone can choose.
+1. In the Atlas menu, choose **New causal model** or **Open another model…**. Add quantities as variables, mark the outcomes you care about and add policy levers for the actions someone can choose.
 2. Connect the variables with signed links. Add a delay and document the reasoning where the effect takes time or is uncertain.
 3. Inspect feedback loops and archetypes. Define a scenario, run it in **Impact**, and compare it with alternatives.
 

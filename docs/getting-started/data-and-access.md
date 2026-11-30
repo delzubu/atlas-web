@@ -12,6 +12,8 @@ Atlas separates the working environment from the AI service. This provides conti
 
 Workspace files and revisions are stored in the instance's configured storage (Azure Blob Storage in the standard hosted deployment). Workspace-backed plans and other models live with the project. Knowledge bases may also use Git repositories; Search uses configured external databases and inference services. These stores have their own operational and retention requirements.
 
+Your Atlas preferences include recent tools and projects, pins, the personal project you choose and learning preferences. Atlas stores them with your user storage so apps in the same instance can share them, including apps served from a separate edition host.
+
 Switching between compatible AI providers does not move or recreate the saved Atlas artifacts. Conversation history is separate and may remain with the provider. A workspace checkout can export files for local work; see [Workspace]({{ site.baseurl }}{% link docs/apps/workspace.md %}) for the supported sync and export operations.
 
 ## What an agent can access

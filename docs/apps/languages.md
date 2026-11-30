@@ -11,11 +11,13 @@ Use Languages to practise a language pair in short sessions. An agent can build 
 
 ## How to use Languages
 
-1. Open a language pair and choose one or more lessons.
+1. In the Atlas menu, choose **Open another language pair…**, then choose one or more lessons.
 2. Start a practice session and choose the level, exercise formats and question count. Work through the questions and review the answer after each one.
 3. Review the result, revisit weak items and track progress over time.
 
 A pair has a learning direction, such as German learned from English. An agent can turn your notes into lesson items, examples and exercises, and score translations submitted for review.
+
+Open the command palette and choose **Learning preferences…** to set your time zone and daily session goal. Languages and Study share these preferences and count sessions from both apps toward the goal.
 
 ## Practise a group of lessons
 

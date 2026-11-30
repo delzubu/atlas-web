@@ -25,19 +25,19 @@ Use `origin/main` as the published branch in each module. If a source repository
 | Module | Authoritative version field | Module tag pattern |
 | --- | --- | --- |
 | Core | `VERSION` | `core-vX.Y.Z` |
-| Hobby | `plugins.edition.version` in `plugins/instance.json` | `vX.Y.Z` |
-| Work | `plugins.edition.version` in `plugins/instance.json` | `vX.Y.Z` |
+| Hobby | `VERSION` | `vX.Y.Z` |
+| Work | `VERSION` | `vX.Y.Z` |
 
-For each module, list its module tags and walk the version-file commits on `origin/main` after the recorded commit, in chronological order. Example commands for Core and Hobby follow. Use the Hobby commands with `../work` for Work.
+For each module, list its module tags and walk the version-file commits reachable from `origin/main` after the recorded commit, in topological order from oldest to newest. Include merged branches: a release may be tagged or bumped there before it reaches `main`. Example commands for Core and Hobby follow. Use the Hobby commands with `../work` for Work.
 
 ```powershell
 git -C ../core tag --list 'core-v[0-9]*' --sort=version:refname
-git -C ../core log --first-parent --reverse --format='%H %cs %s' '<recorded-commit>..origin/main' -- VERSION
+git -C ../core log --full-history --topo-order --reverse --format='%H %cs %s' '<recorded-commit>..origin/main' -- VERSION
 git -C ../hobby tag --list 'v[0-9]*' --sort=version:refname
-git -C ../hobby log --first-parent --reverse --format='%H %cs %s' '<recorded-commit>..origin/main' -- plugins/instance.json
+git -C ../hobby log --full-history --topo-order --reverse --format='%H %cs %s' '<recorded-commit>..origin/main' -- VERSION plugins/instance.json
 ```
 
-Replace `<recorded-commit>` with the checkpoint. Read the module’s version field at each candidate commit or tag and verify it against the label. For editions, extract only `plugins.edition.version` from the JSON. Core’s npm package tags and Core tags inherited by an edition are outside the edition’s version history.
+Replace `<recorded-commit>` with the checkpoint. Read the module’s `VERSION` at each candidate commit or tag and verify it against the label. For historical edition snapshots without `VERSION`, read `plugins.edition.version` from `plugins/instance.json`. Core’s npm package tags and Core tags inherited by an edition are outside the edition’s version history.
 
 - Process each newly recorded module version in order, including intermediate versions. Prefer the module’s matching release tag when it exists. Use the published version-bump commit when it is the only boundary for that version.
 - Check that the previous commit is an ancestor of the new boundary with `git merge-base --is-ancestor <previous> <current>`. Resolve gaps, rewritten history or unexpected tag targets before moving the checkpoint for that module.

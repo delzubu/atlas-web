@@ -7,7 +7,7 @@ nav_order: 3
 
 # UX guide
 
-This guide is the human-readable website edition of the [source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/ux.md). It preserves the design rules and their identifiers; implementation status and measurements are those recorded in the source, not a fresh audit.
+This website edition preserves the design rules and their identifiers. The source records implementation status and measurements. [Source specification](https://github.com/delzubu/atlas-core/blob/8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee/docs/design/ux.md)
 
 How an app's experience is designed so that it behaves like Atlas. [ui_design.md]({{ site.baseurl }}{% link docs/developers/design/ui_design.md %}) says how the product looks and where
 things sit; [mobile.md]({{ site.baseurl }}{% link docs/developers/design/mobile.md %}) says how it works on small screens; this file says **how a person works with it**: the flow, how
@@ -99,8 +99,9 @@ Throughout, the person **co-creates with an agent** (UX-26 to UX-30): give input
 
 - **UX-17.** Common commands are **always visible**, without scrolling and without ⌘K: create, edit, delete, **open another item**,
   copy link, ask the agent. The palette holds every command as well, but never the only way to a common one.
-- **UX-18.** **Open another item** is reachable from every screen of the app, in the navigator tools or the DocHeader/⋯ menu, without
+- **UX-18.** **Open another item** is reachable from every screen of the app, in the navigator tools, the DocHeader/⋯ menu or the app’s Open entry in the Atlas menu, without
   scrolling the menu. It offers recents first and a search over the project.
+- **UX-18a.** The Atlas menu is for Atlas home, recent tools and the app’s New, Open and Configure entries. Put commands that need an item or selection, such as adding a task or creating a file in a folder, at the item itself. Keep access to the command palette and Help on the AppBar. [AppBar]({{ site.baseurl }}{% link docs/developers/design/components/AppBar.md %})
 - **UX-19.** A disabled command says why in its tooltip ("No plan open"). A command the person may not use (UX-36) is not shown.
 
 ## Connected workflows
@@ -212,6 +213,7 @@ Run it before an app's UX is called done, and put the result in the change summa
 - [ ] One workflow step per screen; no cockpit (UX-12, UX-13)
 - [ ] Moves between steps happen in place and keep the place (UX-14)
 - [ ] Common commands are visible without scrolling; **Open another item** is in the menu on every screen (UX-17, UX-18)
+- [ ] Item-level commands appear at the item. The Atlas menu contains navigation and the app’s document-level commands (UX-18a)
 - [ ] Disabled commands say why; forbidden ones are hidden (UX-19, UX-36)
 
 **Connected**

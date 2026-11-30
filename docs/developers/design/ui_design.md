@@ -7,7 +7,7 @@ nav_order: 2
 
 # UI design language
 
-This guide is the human-readable website edition of the [source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/ui_design.md). It preserves the design rules and their identifiers; implementation status and measurements are those recorded in the source, not a fresh audit.
+This website edition preserves the design rules and their identifiers. The source records implementation status and measurements. [Source specification](https://github.com/delzubu/atlas-core/blob/8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee/docs/design/ui_design.md)
 
 Atlas is a suite of working tools: kb-explorer, the workspace viewer, the map viewer, search and the launcher. Each one is a navigator over items plus a view of the item you picked. The design system holds one rule above the others: **content gets the screen; chrome is one line tall and everything else is one keystroke away.**
 
@@ -180,9 +180,10 @@ Each command has one home that is always visible, plus the shared ways in:
    - A disabled tool says why in its tooltip.
 2. **Right-click** on an item: in the tree, on the map, and via Shift+F10 or the menu key on the tree's cursor row. It shows that item's commands.
 3. **DocHeader**: the open item's primary actions, and ⋯ for the rest.
-4. **The palette (⌘K)**: everything.
+4. **The Atlas menu** opens from the app name in the AppBar. Use it for Atlas home, recent tools across editions and the app’s document-level commands. Each app supplies the New, Open or Configure entries it supports. Put actions that need an item or selection at the item, inside the navigator or its context menu. [AppBar]({{ site.baseurl }}{% link docs/developers/design/components/AppBar.md %})
+5. **The palette (⌘K)** provides access to all commands. Help appears as one command alongside the link to the web guide. Use Help’s own search to find a page. The AppBar help button (F1) opens the same window.
 
-Menus and popovers float above the page (portalled and kept inside the viewport). A wrapped header or a scrolling pane never clips them.
+Menus and popovers float above the page (portalled and kept inside the viewport). A wrapped header or a scrolling pane never clips them. Close a menu with Escape or a click outside. Popup windows such as the palette have a title and a close button.
 
 ## Loading and failure
 

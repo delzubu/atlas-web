@@ -10,7 +10,7 @@ Use an existing compatible MCP client to exercise the shared Workspace contract 
 
 ## Connect and discover
 
-Obtain the deployment-specific Workspace MCP endpoint and OAuth configuration from the operator. Use the supported plugin route or configure the client with Streamable HTTP and the advertised OAuth discovery information. Sign in as the intended user. Consult the [plugin documentation](https://github.com/delzubu/atlas-core/tree/main/plugins) for packaging and platform details.
+Obtain the deployment-specific Workspace MCP endpoint and OAuth configuration from the operator. Use the supported plugin route or configure the client with Streamable HTTP and the advertised OAuth discovery information. Sign in as the intended user. [Marketplace packaging and installation](https://github.com/delzubu/atlas-plugin)
 
 Discover tools from the connected server. Inspect their schemas and annotations; do not assume the names and parameter shapes of an older MCP version. Ask the client to list visible workspaces and open a test workspace. Verify that the intended project and ref are selected.
 

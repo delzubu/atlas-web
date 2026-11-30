@@ -11,7 +11,7 @@ Use Planner to break work into tasks, set dependencies and milestones, and accou
 
 ## How to use Planner
 
-1. Open the plan picker and choose a workspace and plan, or follow a link to an existing plan.
+1. Choose **New plan** or **Open plan…** in the Atlas menu, or follow a link to an existing plan.
 2. Switch to **Edit mode**. Add tasks and milestones, set dependencies and calendars, then use the Gantt chart and task table to inspect the schedule.
 3. Set a workspace as your personal project and use **Open my TODOs** to manage your own actions. Project tasks can also carry TODOs.
 

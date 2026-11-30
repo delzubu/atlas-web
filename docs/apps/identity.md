@@ -17,6 +17,10 @@ Identity provides sign-in across an Atlas instance. Use Account to manage your o
 
 App entitlements determine which actions you can take. Document apps also check Workspace access and the project grant. A reviewer may comment or participate in learning when the app supports it. Writers can create and edit content.
 
+## OAuth clients
+
+Under **Administration → Clients**, **Last used** shows when a self-registered client last obtained or refreshed a token and when the registration expires, where expiry is enabled. If a registration expires, its MCP host or app registers again the next time it connects. Clients registered by an administrator or a deployment have no automatic expiry. [Enable expiry for an existing deployment]({{ site.baseurl }}{% link docs/developers/deployment.md %}#upgrade-core)
+
 ## Administration settings
 
 Instance administrators open **Administration → Settings** to manage options that apply across an app. A value entered here overrides the deployment’s value. Credentials are masked. Leave a masked value in place to keep it, or enter a replacement and select **Save**. To clear an override, choose **Reset to the deployment’s value** or **Remove**, as shown. If another administrator saved while you were editing, reload and review their changes before saving again.

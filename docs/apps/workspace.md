@@ -21,7 +21,7 @@ Use [Workspace intake]({{ site.baseurl }}{% link docs/apps/workspace/intake.md %
 
 ## Start from Project home
 
-Open a workspace from the welcome screen or with **Open workspace…** in the Atlas menu. The picker lists pinned and personal projects first and lets you filter by project or ref. From an open file, use **Project overview** in the navigator or command palette to return to Project home.
+Open a workspace from the welcome screen or with **Open workspace…** in the Atlas menu. The picker lists pinned and personal projects first and lets you filter by project or ref. Use **New project…** in the same menu to start another project. From an open file, use **Project overview** in the navigator or command palette to return to Project home.
 
 | Where | What you can do |
 | --- | --- |

@@ -7,7 +7,7 @@ nav_order: 2
 
 # UI design language
 
-This website edition preserves the design rules and their identifiers. The source records implementation status and measurements. [Source specification](https://github.com/delzubu/atlas-core/blob/8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee/docs/design/ui_design.md)
+This website edition preserves the design rules and their identifiers. The source records implementation status and measurements. [Source specification](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/design/ui_design.md)
 
 Atlas is a suite of working tools: kb-explorer, the workspace viewer, the map viewer, search and the launcher. Each one is a navigator over items plus a view of the item you picked. The design system holds one rule above the others: **content gets the screen; chrome is one line tall and everything else is one keystroke away.**
 
@@ -188,7 +188,12 @@ Menus and popovers float above the page (portalled and kept inside the viewport)
 ## Loading and failure
 
 - **Content of a known shape** (rows, tiles, counts): skeletons in its place, blocks of `surface-2` at the size of what will come. They are static under `prefers-reduced-motion`. A visually hidden `role="status"` names what is loading ("Loading your tools…").
-- **One action of unknown length** (signing in, a save): the spinner, next to the thing it is for.
+- **One action of unknown length** (signing in, a save): the spinner, next to the thing it is for. 16 px beside a button label, 24 px centred in a region, stroke `accent`. It appears after `--delay-pending` (300 ms). Under `prefers-reduced-motion` it is static (a part-ring) and still shown.
+- **A region that refreshes** with content already there: the content stays, dimmed to 0.6, under a 2 px `accent` progress line along the region's top edge, with "Updating…" in `meta` once the wait passes 5 s. `aria-busy` is set on the region.
+- **A control that writes** (button, toggle, select): the spinner replaces the leading icon, the label becomes the verb ("Saving…"), the control keeps its width, and its siblings are disabled with the reason as tooltip. A row or card with a write in flight carries the dimmed pending mark.
+- **Skeletons** are built from the shared `Skeleton` blocks, never drawn per app.
+- **The waiting indicator is where the person looked**: at the clicked control or in the target region. The AppBar status dot pulses while something is busy, but it is a summary, never the only sign.
+- Behaviour (which waits block, timing, dialogs, long jobs) is in [ux.md]({{ site.baseurl }}{% link docs/developers/design/ux.md %}), Waiting for the server. Parts: [Pending]({{ site.baseurl }}{% link docs/developers/design/components/Pending.md %}).
 - **Data that can be shown from a cache**: show the cached copy at once, marked "as of 10:12" in `meta`, and refresh it in the background. Never blank a screen that has something to show.
 - **A failure** affects only its region: one line there, saying what failed, with **Try again**. The rest of the screen keeps working.
 

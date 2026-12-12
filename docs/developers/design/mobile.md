@@ -7,7 +7,7 @@ nav_order: 4
 
 # Touch and small screens
 
-This guide is the human-readable website edition of the [source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/mobile.md). It preserves the design rules and their identifiers; implementation status and measurements are those recorded in the source, not a fresh audit.
+This guide is the human-readable website edition of the [source specification](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/design/mobile.md). It preserves the design rules and their identifiers; implementation status and measurements are those recorded in the source, not a fresh audit.
 
 The mobile layer of the Atlas design system. [ui_design.md]({{ site.baseurl }}{% link docs/developers/design/ui_design.md %}) designs for a laptop and says tablet and phone "must work but
 are not optimised". This file says what "work" means. It also says how an app that chooses to put **phone or tablet first** does it,
@@ -197,8 +197,9 @@ corners), `shadow-overlay` (Sheets), `overlay` (the scrim behind a Sheet).
 
 ## Motion, loading and failure on a phone
 
-- The same rules as `ui_design.md` (Loading and failure). Skeletons for known shapes, one spinner beside the action, and a
-  failure confined to its region with **Try again**.
+- The same rules as `ui_design.md` (Loading and failure) and `ux.md` (Waiting for the server). Skeletons for known shapes, one
+  spinner beside the action, and a failure confined to its region with **Try again**. The AppBar status shows only its dot on a
+  phone, so the in-place indicator carries the words (UX-40).
 - Mobile networks drop. An action that saves (an answer) retries once on its own and then says so in one line, keeping the
   person's input. Never lose typed text because a request failed.
 - Sheets slide in 200 ms and do not slide under `prefers-reduced-motion`.

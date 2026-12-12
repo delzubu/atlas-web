@@ -62,6 +62,12 @@ The server can extract text from supported files and render PDF pages. PowerPoin
 
 Intake also reads saved `.eml` messages and extracts supported attachments. The message and extracted attachment text are available as text.
 
+### Drag an email from Outlook
+
+Drag a message, or several, from the Outlook message list onto the file tree or the upload area. Atlas saves a placeholder named after the subject at once and shows **Processing**. It then reads the message as you, with your own Microsoft sign-in, and replaces the placeholder with the email itself, ingested like any saved `.eml` with its text and attachments. A conversation brings its newest message.
+
+This works with the new Outlook and Outlook on the web. Atlas must be allowed to read your mail: if it is not, the item shows **Needs input**, so connect your Microsoft account, allow it and use **Refresh**. If the message cannot be read, the placeholder stays and says why, and **Refresh** tries again. Atlas never replaces a file that already has the same name. A message that cannot be dragged can be dragged to the desktop first and dropped here as a file.
+
 ## Make the extracted text editable
 
 1. Open the processed file in Workspace and select **Make an editable copy**. This requires write access. A file named `brief.pptx` gets a separate Markdown copy named `brief.pptx.md`.

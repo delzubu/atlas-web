@@ -52,9 +52,22 @@ Follow `INSTALL.md` and `devops/DEPLOY.md` in the Core repository for the full s
 
 Follow the Core deployment guide for the upgrade. Run `atlas-admin bootstrap` again when a release adds Identity storage containers, as Core 1.1.2 does for temporary Search connections. Bootstrap is safe to rerun. Identity can also create a missing known container on first use. Seed the updated Core library to make the release’s playbooks available.
 
-Core 1.2.1 enables automatic expiry for self-registered OAuth clients in new client stores. For an existing Cosmos DB `oauth_clients` container, set **Time to Live** to **On (no default)**. Run `atlas-admin client expire-dcr` to review the backfill, then add `--apply` to give older self-registered clients their lifetime. [Identity operator reference](https://github.com/delzubu/atlas-core/blob/core-v1.3.2/apps/identity/api/README.md)
+Core 1.2.1 enables automatic expiry for self-registered OAuth clients in new client stores. For an existing Cosmos DB `oauth_clients` container, set **Time to Live** to **On (no default)**. Run `atlas-admin client expire-dcr` to review the backfill, then add `--apply` to give older self-registered clients their lifetime. [Identity operator reference](https://github.com/delzubu/atlas-core/blob/core-v1.5.0/apps/identity/api/README.md)
 
 For Search in Core 1.2.0, configure the shared inference service and available models in Identity under **Administration → Settings**. Move inference settings from existing database connections before saving those connections in the new UI. If your deployment uses doc-indexer for reranking, import its updated `ui_rerank` workflow to support per-database model selection. Run `search-intake worker` on an authorised computer to process queued indexing jobs. [Core upgrade and inference details](https://github.com/delzubu/atlas-core/pull/36)
+
+Core 1.3.3 lets people drag an Outlook message into Workspace. Atlas reads the message as the person, so declare the Microsoft Graph delegated **Mail.Read** permission on the Entra app registration and list it in `ATLAS_ENTRA_GRAPH_SCOPES`. Without it the dropped item asks the person to connect their Microsoft account.
+
+## Set up assistants
+
+Core 1.5.0 replaces the single assistant configuration with assistants that administrators manage in Identity. After upgrading:
+
+1. Run `atlas-assistant bootstrap` with the instance’s settings. It creates the Assistant’s storage containers, including the run queue storage for Claude and OpenAI, and registers the agent OAuth clients for ELITEA, Claude and OpenAI. It exits with an error if it cannot register them. Keep the redirect addresses of every app that shows the panel on the ELITEA client.
+2. If the instance used an `assistant.<instance>.json` file, run `atlas-assistant config import` once to copy its assistants into Identity. Keys stay per person. Until an assistant exists in Identity, the file remains in use.
+3. Seed the Core library so the condensed Atlas skills are available to Claude and OpenAI.
+4. In Identity under **Administration → Assistants**, add the assistants and use **Test** on each. Claude and OpenAI need the Atlas MCP endpoints reachable from the vendor and a key allowed to use the model and the vendor’s remote MCP feature.
+
+The chat-completions provider added in Core 1.3.5 is removed. [Assistants in Identity]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants) · [Operator guide](https://github.com/delzubu/atlas-core/blob/core-v1.5.0/docs/assistant-integration.md)
 
 ## Add Hobby or Work
 
@@ -62,6 +75,8 @@ For Search in Core 1.2.0, configure the shared inference service and available m
 2. In your edition checkout, complete [edition setup]({{ site.baseurl }}{% link docs/developers/setup.md %}#hobby-or-work). Supply the existing instance resource group, the edition resource group and deploy key using the project’s settings contract.
 3. Validate, then follow the edition’s `devops/DEPLOY.md` to run `./devops/deploy.ps1 -Instance <instance>` as the deployment owner. The edition discovers the instance’s addresses and registers its services and clients with Identity.
 4. Grant the users access to the new apps. Follow the edition’s library-seeding instructions to make its playbooks and templates available, then verify the apps through the launcher.
+
+Work 1.2.0 adds `-SyncCiSecrets` to its deploy command. After a deploy it sets the repository’s CI secret from the project’s settings, never prints the value and is skipped by `-ValidateOnly`.
 
 Updates to one edition deploy from that edition. A Core release does not trigger an edition rebuild or deploy. Refresh the edition’s Core packages deliberately when you need a newer release.
 

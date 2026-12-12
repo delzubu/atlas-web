@@ -8,7 +8,7 @@ nav_exclude: true
 
 # AppBar
 
-[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee/docs/design/components/AppBar.md)
+[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/design/components/AppBar.md)
 
 AppBar is the single 40px ink line of global chrome at the top of every Atlas app. It replaces the floating "Atlas / App" anchor, the panel-launcher button and the 64–108px content insets they forced.
 
@@ -38,7 +38,7 @@ The AppBar’s search field opens the command palette (Ctrl K or ⌘K). The help
 ## API (`@atlas/app-suite`)
 SuiteFrame renders the AppBar; apps feed it through hooks while a component is mounted:
 - `useSuiteBreadcrumb([{ label, onSelect? }, …])`: the last crumb is the current page; earlier crumbs with `onSelect` are links.
-- `useSuiteStatus({ state: 'ok' | 'busy' | 'dirty' | 'error', label, actions? } | null)`: when several components report, the most urgent wins (error > dirty > busy).
+- `useSuiteStatus({ state: 'ok' | 'busy' | 'dirty' | 'error', label, actions? } | null)`: when several components report, the most urgent wins (error > dirty > busy). **The status is a summary of the app's work, never the only sign that the person waits** (ux.md UX-40): the waiting itself is shown where the person looked ([Pending]({{ site.baseurl }}{% link docs/developers/design/components/Pending.md %})). The busy dot pulses (static under reduced motion). A busy status flagged `saving` outranks `dirty`, so "Saving…" shows while "N unsaved" is being saved. Every app that calls the server on an action reports busy while any of its W2 to W4 waits run.
 - **`actions` (a `MenuItem[]`) make the status a menu button.** Work that spans items belongs here, not in any one item's DocHeader. For example, kb's "2 unsaved changes ▾" opens Review & commit… and Discard all…; see [kb-status-menu.png]({{ site.baseurl }}{% link docs/developers/design/screenshots/kb-status-menu.png %}).
 - **Reviewing:** the review screen keeps the verdict in its own DocHeader: the commit message, **Commit** (primary), Discard all and Close. The list below holds only the per-file changes; see [kb-review-header.png]({{ site.baseurl }}{% link docs/developers/design/screenshots/kb-review-header.png %}).
 - The account comes from `AuthProvider` automatically when a `SuiteProvider` is above it. Sign out is the launcher's sign-out (cached server config dropped, Atlas session ended), behind the app's unsaved-work guard.

@@ -28,6 +28,7 @@ Use these specifications to understand the shared Atlas controls: their purpose,
 - [Launcher]({{ site.baseurl }}{% link docs/developers/design/components/Launcher.md %})
 - [Mascot]({{ site.baseurl }}{% link docs/developers/design/components/Mascot.md %})
 - [MyWork]({{ site.baseurl }}{% link docs/developers/design/components/MyWork.md %})
+- [Pending]({{ site.baseurl }}{% link docs/developers/design/components/Pending.md %})
 - [Sheet]({{ site.baseurl }}{% link docs/developers/design/components/Sheet.md %})
 - [Shell]({{ site.baseurl }}{% link docs/developers/design/components/Shell.md %})
 - [Tabs]({{ site.baseurl }}{% link docs/developers/design/components/Tabs.md %})

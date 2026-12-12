@@ -11,11 +11,20 @@ Oppos helps authorised teams review sales opportunities, compare changes over ti
 
 ## How to use Oppos
 
-1. Use **Overview** to review opportunities by stage and **Changes** to compare updates since a date.
+1. Use **Overview** to review opportunities grouped by account, person, technology or deal, and **Changes** to compare updates since a date.
 2. Open an opportunity to inspect its details. Use **Board** to follow linked tasks or **Review** to work through them in a meeting.
 3. Connect your Microsoft account for live board access. With board edit access, update tasks or link them to the relevant opportunity.
 
 Oppos brings CRM opportunity information and Microsoft Planner board tasks into the same workflow. Board edits are made in Microsoft Planner with your own account.
+
+## Group the Overview
+
+Use **Group by** to choose **Account**, **Person**, **Technology** or **Deals**. Oppos opens grouped by account and remembers your last grouping and sort in this browser. Sort the lanes A–Z, by largest value, most deals or most changes. Each lane shows its deal count.
+
+- **Person** has **Sales**, **Account** and **Delivery** role chips. With a chip selected, a person’s lane holds only the deals where they have that role, and the last lane shows what is unassigned. Delivery responsibles of an account have lanes too.
+- **Technology** lists platform and offering lanes, with a last lane for deals that have neither.
+- Delivery tasks that are new or changed between the stored board snapshots at the ends of the period are highlighted.
+- **Changes**, **Accounts**, **Board** and **Review** are under **Debugging views** at the bottom of the panel. Use the link at the top to return to the Overview.
 
 ## Link a delivery task to an opportunity
 

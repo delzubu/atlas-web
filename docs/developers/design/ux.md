@@ -7,14 +7,14 @@ nav_order: 3
 
 # UX guide
 
-This website edition preserves the design rules and their identifiers. The source records implementation status and measurements. [Source specification](https://github.com/delzubu/atlas-core/blob/8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee/docs/design/ux.md)
+This website edition preserves the design rules and their identifiers. The source records implementation status and measurements. [Source specification](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/design/ux.md)
 
 How an app's experience is designed so that it behaves like Atlas. [ui_design.md]({{ site.baseurl }}{% link docs/developers/design/ui_design.md %}) says how the product looks and where
 things sit; [mobile.md]({{ site.baseurl }}{% link docs/developers/design/mobile.md %}) says how it works on small screens; this file says **how a person works with it**: the flow, how
 screens are cut, how apps connect, how the agent takes part, and what must be fast. Read it before you design or change an app's
 screens or flows, and run the [checklist](#checklist) before you call the work done.
 
-**Status: first version, 6 Nov 2026.** Rules are numbered `UX-n` so reviews, commits and agents can cite them. Response-time numbers
+**Status: first version, 6 Nov 2026; "Waiting for the server" (UX-39 to UX-46) added 9 Dec 2026.** Rules are numbered `UX-n` so reviews, commits and agents can cite them. Response-time numbers
 (see Speed) are **design targets, not measurements**. The [gaps](#gaps-today) are what a read of the code found; they are not fixed by
 this file.
 
@@ -167,8 +167,47 @@ User workflow and response time are first-class. These are **targets** until som
 
 - **UX-33.** No full-page reload inside an app; moving between items and steps is in place (UX-14).
 - **UX-34.** Show what you have at once (cache, marked "as of 10:12") and refresh in the background. A failure affects only its region
-  ([ui_design.md]({{ site.baseurl }}{% link docs/developers/design/ui_design.md %}), Loading and failure). Edits apply locally first; the save is quiet and visible.
-- **UX-35.** No polling timers. Check on return (UX-29), or when the person acts.
+  ([ui_design.md]({{ site.baseurl }}{% link docs/developers/design/ui_design.md %}), Loading and failure). Edits apply locally first; the save is quiet and visible. What waiting looks
+  like and which waits block: [Waiting for the server](#waiting-for-the-server).
+- **UX-35.** No polling timers. Check on return (UX-29), or when the person acts. The one exception is a server job the person
+  started, while it runs (UX-45).
+
+## Waiting for the server
+
+Whenever the person waits for the server, **the screen says so, where they are looking**. The top-right status is a summary and is
+never the only sign (UX-40). Every wait is one of five kinds; the kind decides what blocks, where the indicator sits and what the
+person may do meanwhile. Look of the indicators: [ui_design.md]({{ site.baseurl }}{% link docs/developers/design/ui_design.md %}), Loading and failure; parts and API:
+[Pending]({{ site.baseurl }}{% link docs/developers/design/components/Pending.md %}).
+
+| Kind | Examples | What blocks | Indicator | Meanwhile |
+|---|---|---|---|---|
+| **W1 Open / navigate**: the next step needs the result | open an item, a tab, a person, a plan; change a period or filter that refetches | Only the target region | The target is selected or highlighted at once and shows what is already known (the title from the list row). The region shows skeletons for a known shape, else a centred spinner and "Loading <thing>…". Stale content stays, dimmed, under a thin progress line | Everything else works. A newer request **supersedes** the older (UX-41) |
+| **W2 Committed write**: must succeed before the item is consistent | save a task, link, role change, rename, commit | The controls of **that object** | The control that started it shows a spinner and the verb ("Saving…"). It shows the **new** value while pending and never snaps back. Its siblings are disabled, the reason in the tooltip | The rest of the app works. Dialogs: UX-43 |
+| **W3 Background / optimistic** | autosave, drag to a bucket, post a comment, search-as-you-type, refresh on return | Nothing | Applied locally at once. The item carries a quiet pending mark; the status says "Saving…". A failure reverts with an error toast and **Try again** | Everything |
+| **W4 Long job**: a 202 operation, or expected over ~10 s | import, reindex, add documents, zip download, assistant run | Nothing, unless its result is the next step | The task bar at the bottom: label, stage, elapsed clock, and **Cancel only if it cancels the server job**, otherwise "Stop following" | Everything. Polling: UX-45 |
+| **W5 Gate**: nothing to show yet | sign-in, first open with no cache, a batch of n file operations | The screen | A full-region status with a spinner and words ("Opening the plan…"); batches show "n of N" | Nothing. Only W5 may block the whole app |
+
+- **UX-39.** **Classify every server call** the app makes on a click, selection, filter change or submit as W1 to W5 in the app's
+  `AGENTS.md` (or its UX notes), and give it the indicator of its kind. A call that blocks the person must say so; a call that does
+  not must not look as if it does.
+- **UX-40.** **The indicator is at the trigger or the target, never only in the corner.** The AppBar status (`useSuiteStatus`) is a
+  summary that animates; it never replaces the in-place indicator. "Saving…" is not hidden by "N unsaved" while a save runs. On a
+  phone the dot stays and the in-place indicator carries the words.
+- **UX-41.** **Timing.** At 0 ms the trigger reacts (pressed, or the target selected). A spinner or skeleton appears after **300 ms**
+  (no flicker on a fast answer). After **5 s** the label names what it waits for when the app knows ("Reading the board from
+  Planner…"). A W1 or W2 wait beyond **10 s** offers Cancel where the request can be aborted. **A newer request for the same region
+  supersedes the older** (abort, or drop the late answer); writes to the same object are serialized.
+- **UX-42.** **Every indicator has words.** A visually hidden `role="status"` is the minimum; visible words follow after 5 s. Under
+  `prefers-reduced-motion` the spinner is static and still shown. Colour is never the only signal.
+- **UX-43.** **A dialog with a write in flight stays open with the busy button; Esc or a click outside closes it without
+  cancelling.** The object (row, card) keeps a pending mark, and the outcome arrives as a toast. A failure toast offers **Reopen**,
+  which restores the person's input (UX-31). A second submit is impossible while one runs.
+- **UX-44.** **A failure stays in its region**: one line saying what failed, with **Try again**. The stale content stays (a failed
+  refetch never blanks it) and an error is never swallowed. A pending write that fails reverts the shown value.
+- **UX-45.** **Polling only for a job the person started, while it runs.** It backs off (750 ms growing to 5 s), stops when the job
+  ends and checks again on return (UX-29). A Cancel that only stops following the job says "Stop following".
+- **UX-46.** **A shared component carries the state.** Use the shared Spinner, PendingRegion, `busy` props and `usePending`
+  ([Pending]({{ site.baseurl }}{% link docs/developers/design/components/Pending.md %})); an app does not draw its own spinner or skeleton.
 
 ## Access
 
@@ -231,6 +270,11 @@ Run it before an app's UX is called done, and put the result in the change summa
 **Speed and safety**
 - [ ] Response targets measured, or stated as not measured (Speed)
 - [ ] No page reload inside the app; cached content first; failures contained to a region (UX-33, UX-34)
+- [ ] Every click, selection, filter and submit that calls the server is classified W1 to W5 and shows its indicator at the trigger or target within 300 ms (UX-39 to UX-41)
+- [ ] The AppBar status is never the only sign of a wait; "Saving…" is not masked (UX-40)
+- [ ] Newer requests supersede older ones; writes to one object are serialized; no double submit (UX-41, UX-43)
+- [ ] Indicators have words and work under reduced motion; failures stay in their region with Try again and keep stale content (UX-42, UX-44)
+- [ ] A dialog closed mid-write reports by toast and Reopen restores the input; long jobs poll only while they run (UX-43, UX-45)
 - [ ] Every edit is undoable; destructive actions confirm or undo; unsaved input is protected (UX-31, UX-32)
 - [ ] A secret that has a value is shown masked (`••••` + last 4), never as an empty box, wherever the value comes from (`components/Forms.md`, Secret fields)
 
@@ -248,3 +292,20 @@ first change that needs it and update this list.
 | MCP results carry both `uri` and `web_url`; the UI side of `web_url` (`describe.ts`, and edition apps' own types) is not checked for display | UX-30 | `apps/*/api/**/mcp_server.py`, `packages/app-suite/src/refs/describe.ts` | Medium: the field exists; display unverified |
 | "Open another item" in the menu on every screen; details editing that navigates away; MCP/UI parity; role-hidden commands | UX-18, UX-8, UX-26, UX-36 | all apps | **Unverified**: needs a per-app review |
 | No response-time measurements exist | Speed | – | High (none found in `docs/`) |
+
+### Waiting for the server (read of 9 Dec 2026)
+
+A read of all core and work web apps, not measured. The shared parts (Pending) and the in-place indicators of every app listed in the first
+audit shipped on 9 Dec 2026 and were checked by typecheck and tests, **not seen in a browser**. What remains:
+
+| Gap | Rule | Where | Confidence |
+|---|---|---|---|
+| No app classifies its server calls W1 to W5 in its `AGENTS.md` | UX-39 | every app | High |
+| A dialog closed mid-write reports by toast, but only `usePending` offers **Reopen**; no app's own dialogs keep their input for it yet | UX-43 | all write dialogs | High |
+| Planner's resource API has no operations resource (RA-45): a long batch answers 409 and goes through the action route; a resource operation can only be followed, not cancelled | UX-45 | `atlas_docapp.documents`, planner `Editor.tsx` | High |
+| KB's git/doc-indexer reindex is fire-and-forget: no status endpoint to poll, the person reloads by hand | UX-45 | `apps/kb/web/src/kb/reindex.ts` | High |
+| Search's Add documents cannot be cancelled on the server (no cancel endpoint); the button says "Stop following" | UX-45 | search API | High |
+| Workspace comment writes are not serialized per file: two quick edits can send a stale hash and hit a 409 | UX-41 | `FileViewer.tsx` | Medium |
+| Oppos still shows only the first-load state on Board, Review and Link refetches; TaskEditor and ReviewSetup have no in-place spinner | UX-39, UX-40 | oppos `views/` | Medium |
+| Identity's `portalApi` and `api` take no AbortSignal: superseded requests are dropped on arrival, not aborted | UX-41 | identity web | Medium |
+| No response-time measurements; oppos backend waits (the live Planner board is re-read after a 30 s cache) are not yet addressed | Speed | oppos API | High |

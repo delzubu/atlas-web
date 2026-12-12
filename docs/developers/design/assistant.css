@@ -34,6 +34,7 @@
 .atlas-agent-bar { display: flex; align-items: center; gap: 2px; flex: none; height: 32px; padding: 0 4px; background: var(--surface-2, #f6f7f9); border-bottom: 1px solid var(--border, #e2e2e2); user-select: none; touch-action: none; cursor: move; }
 .atlas-agent-window[data-mode="sheet"] .atlas-agent-bar { cursor: default; }
 .atlas-agent-grip-dots { padding: 0 4px; color: var(--muted, #6b7280); }
+.atlas-agent-workspace { font-weight: 400; color: var(--muted, #6b7280); }
 .atlas-agent-title { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-ui, 13px); font-weight: 600; }
 .atlas-agent-bar button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; color: var(--muted, #6b7280); background: transparent; border: 0; border-radius: var(--radius-md, 6px); cursor: pointer; }
 .atlas-agent-bar button:hover, .atlas-agent-bar button[aria-expanded="true"] { color: var(--fg, #1a1a1a); background: var(--hover, #eef0f2); }
@@ -89,6 +90,12 @@
 .atlas-agent-note details { margin-top: var(--space-2, 8px); }
 .atlas-agent-done { display: grid; gap: var(--space-3, 12px); }
 .atlas-agent-took { color: var(--muted, #6b7280); }
+/* What the last reply and the thread used: one quiet line between the thread and the composer, never in the answer. */
+.atlas-agent-usage { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1, 4px) var(--space-2, 8px); padding: 2px var(--space-3, 12px); color: var(--muted, #6b7280); font-size: var(--text-caption, 11px); font-variant-numeric: tabular-nums; }
+.atlas-agent-usage-label { text-transform: uppercase; letter-spacing: 0.04em; }
+.atlas-agent-usage-switch { margin-left: auto; display: inline-flex; padding: 2px; border: 0; border-radius: var(--radius-sm, 4px); background: none; color: inherit; cursor: pointer; }
+.atlas-agent-usage-switch:hover { background: var(--hover, #eef0f2); color: var(--fg, #1a1a1a); }
+.atlas-agent-usage-switch svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
 /* --- an answer is content ---------------------------------------------------------------------------------------- */
 .atlas-agent-answer { font-size: var(--text-body, 15px); line-height: 22px; overflow-wrap: anywhere; }
@@ -145,3 +152,7 @@ button.atlas-agent-chip[aria-pressed="false"] { color: var(--muted, #6b7280); te
 .atlas-agent-muted { color: var(--muted, #6b7280); }
 .atlas-agent-connection { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2, 8px); padding: var(--space-1, 4px) 0; }
 .atlas-agent-settings .atlas-agent-actions button[aria-pressed="true"] { background: var(--selected, #dbeafe); border-color: var(--accent, #2563eb); }
+/* The one-time consent before an assistant uses the person's Atlas apps: the attention card, with its primary action. */
+.atlas-agent-consent { margin: 0 var(--space-3, 12px) var(--space-2, 8px); }
+.atlas-agent-consent p { margin: 0; }
+.atlas-agent-window .atlas-agent-consent .atlas-agent-actions button.atlas-primary { color: var(--on-accent, #fff); background: var(--accent, #2563eb); border-color: var(--accent, #2563eb); }

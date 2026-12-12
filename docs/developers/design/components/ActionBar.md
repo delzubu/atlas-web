@@ -8,7 +8,7 @@ nav_exclude: true
 
 # ActionBar
 
-[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/components/ActionBar.md)
+[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/design/components/ActionBar.md)
 
 The bar at the bottom of a phone screen that holds the screen's primary action, where the thumb reaches. It is part of the mobile layer
 ([mobile.md]({{ site.baseurl }}{% link docs/developers/design/mobile.md %})). On a laptop the same action stays in the [DocHeader]({{ site.baseurl }}{% link docs/developers/design/components/DocHeader.md %}), and the bar is not drawn.
@@ -38,6 +38,9 @@ The bar at the bottom of a phone screen that holds the screen's primary action, 
 - **Toasts** appear above it. Nothing else may float over it.
 - **Keyboard:** Enter in the screen's single field triggers the primary action. The bar's buttons are in the tab order after the
   content.
+
+A **busy** action shows the shared spinner in place of its leading icon, names the verb ("Saving…"), keeps its width and sets
+`aria-busy`; the other actions are disabled with "Saving…" as the reason ([Pending]({{ site.baseurl }}{% link docs/developers/design/components/Pending.md %}), ux.md UX-40).
 
 ## What the consumer provides
 ```ts

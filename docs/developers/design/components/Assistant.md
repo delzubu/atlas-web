@@ -8,13 +8,13 @@ nav_exclude: true
 
 # Assistant (the agent)
 
-[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/components/Assistant.md)
+[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/design/components/Assistant.md)
 
 The agent is the suite's one place to ask a question or give an instruction to a hosted ELITEA agent from wherever you are
 in Atlas, and to see what it did. It is a small handle on the edge of the page that opens a floating, non-modal window.
 The document stays the focus: the agent supplements it and never takes space from it. Every app gets the same agent from
 `app-suite` (`src/assistant/`); an app only says where the person is. Preview: [previews/Assistant.html]({{ site.baseurl }}{% link docs/developers/design/previews/Assistant.html %}).
-Backend and lifecycle: [assistant-integration.md](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/assistant-integration.md). **Status: implemented.**
+Backend and lifecycle: [assistant-integration.md](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/assistant-integration.md). **Status: implemented.**
 
 ## Principles
 1. **Quiet until wanted.** The only always-visible part is a 28×48px handle. Nothing else of the agent is on the page.
@@ -36,12 +36,13 @@ Hovering or focusing the handle expands a short pill beside it: **Settings** and
 never on hover. Hiding keeps the shortcut and palette. Touch: a tap opens the window.
 
 ## The handle
-`surface`, hairline, `shadow-float`, 16px outline glyph, `z-overlay-panel` (below the AppBar, popups, modals and toasts).
+`surface`, hairline, `shadow-float`, 16px outline glyph (the chosen assistant's icon: the administrator's, else its
+protocol's; the sparkle without one), `z-overlay-panel` (below the AppBar, popups, modals and toasts).
 Its corner badge shows the state when the window is closed; the label is in its tooltip and `aria-label`:
 
 | State | Badge | Label |
 | --- | --- | --- |
-| Idle | none | Ask the agent |
+| Idle | none | Ask <assistant> (Ask the agent without one) |
 | Working | accent dot (slow pulse) | Agent is working · 2:41 |
 | Needs you | `!` on `warning-bg` | Agent needs you |
 | Finished, not seen | `✓` | Agent finished |
@@ -69,7 +70,8 @@ full-screen sheet. Closing it does not stop a run.
 └───────────────────────────────────────────────────────┘
 ```
 
-- **Title bar**: grip, thread title (the first instruction), Threads (history menu), New thread, Settings, Close.
+- **Title bar**: grip, thread title (the first instruction) with the workspace after it (`· <workspace>`, muted), Threads (history menu), New thread, Settings, Close.
+  Threads lists the current workspace's threads, then, after a separator, older ones saved before workspaces were kept apart (hint "Earlier"); other workspaces' threads are not offered.
 - **Run card** (replaces "Working…"): phase (Sending · Thinking · Using <skill> tools · Waiting for you · Continuing),
   clock from the request, the four-step line (✓ done, ● now, ○ later), and an expectation line: after three finished runs
   "Your last runs took 3–9 min", before that "Agent runs usually take several minutes". Past the slowest earlier run ×1.5
@@ -81,6 +83,11 @@ full-screen sheet. Closing it does not stop a run.
   questions inline (answer field, Approve, Reject).
 - **Answer**: Markdown (paragraphs, lists, tables, code, emphasis). `atlas://` links, written or bare, are chips that open
   in the right app; in the installed app they open as tabs.
+- **Usage line** (off by default; Settings → Usage): one muted caption line between the thread and the composer, never in an
+  answer: `LAST 12.4k in (9.1k cached) · 1.2k out · THREAD 48.0k in · 5.3k out ⇄` or, as cost, `LAST $0.031 · THREAD $0.212 ⇄`.
+  The ⇄ icon button (only where the assistant has prices) switches tokens/cost in place and remembers it; hovering the line gives
+  every bucket. It is hidden while a run is active (the run card keeps the focus) and when no reply carries usage (ELITEA's don't).
+  A thread with replies that have no price reads `≥ $0.21 (2 not priced)`. It is not live-region text: it never announces.
 - **After an answer**: "Finished in 3:05"; a **changes** list (what the agent changed, from the app) with Show and Undo.
 - **Not sent / failed / stopped**: a note with the reason and **Edit and retry** (puts the text back in the composer), and
   "Open in ELITEA ↗" for a failed run.
@@ -105,13 +112,24 @@ sentence names that revision, so the agent re-reads the workspace's `AGENTS.md` 
 parts that will be sent. A part can be left out of the next message, and ⊕ attaches another object (`RefPicker`).
 
 ## Settings (modal)
-ELITEA key (save, remove); agent (only when more than one is configured); tools (optional toolkits; required ones are
-"Always on"; tools built into the agent are listed read-only); connected tools with Disconnect; the handle (show, side, reset
-position); the context editor. Nothing of this is on the main surface.
+The key: for an assistant whose key each person supplies, the person's own key (save, remove; a stored key shows `••••` and its
+last four characters); for a shared key, one sentence that the administrator manages it. Agent (only when more than one is
+configured; each named with its protocol, and "Your next message starts a new thread with <name>" after a switch); tools
+(optional toolkits; required ones are "Always on"; tools built into the agent are listed read-only); connected tools with
+Disconnect; **Access to your Atlas apps**: each assistant agent, allowed or not yet, with Disconnect; the handle (show, side,
+reset position); usage (Off, Tokens, Cost: Cost only for an assistant with prices); the context editor. Nothing of this is on the main surface.
+
+## Consent (once per agent)
+A request to an assistant that offers Atlas apps, whose agent the person has not allowed, is held in the window (the composer
+keeps the text) behind one card: "Let Atlas agent (<protocol>) use your Atlas apps?", one sentence (own access, never more;
+asked once; Disconnect in Settings), **Allow and send** (primary) and **Not now**. Allowing sends the held request; there is no
+popup and no question per tool. An Atlas app the agent asks to authorize while it runs (ELITEA) is resolved without a click once
+the agent is allowed; a third-party toolkit keeps **Authorize** / **Skip**.
 
 ## Persistence
-Window geometry, handle side/height/visibility and the context-editor switch: `atlas:v1:assistant-ui` (per browser). The open
-thread: `sessionStorage` per tab (a reload resumes it). Threads and turns: the Assistant service (Cosmos), per user.
+Window geometry, handle side/height/visibility and the context-editor switch: `atlas:v1:assistant-ui` (per browser). The usage choice
+(`off`, `tokens`, `cost`) is the person's Assistant preference on the server, so it follows them. The open
+thread: `sessionStorage` per tab and per workspace (a reload resumes it; moving to another workspace shows that workspace's thread, else its newest, else an empty one; outside a workspace there is one general thread). Threads and turns: the Assistant service (Cosmos), per user.
 
 ## Accessibility
 Handle and every icon button have `aria-label` and a tooltip with their shortcut. The handle's hover pill is also shown on focus.

@@ -1,9 +1,9 @@
 {
   "core": {
     "repository": "delzubu/atlas-core",
-    "version": "1.3.2",
-    "commit": "8fcab3b4cd2844c1ef60d00daa1a774a73f7cbee",
-    "tag": "core-v1.3.2"
+    "version": "1.5.0",
+    "commit": "409e6b566809f4360914f26517450d0271cd63c6",
+    "tag": "core-v1.5.0"
   },
   "hobby": {
     "repository": "delzubu/atlas-hobby",
@@ -13,8 +13,8 @@
   },
   "work": {
     "repository": "delzubu/atlas-work",
-    "version": "1.1.1",
-    "commit": "ca358c475f0f240e97902859ecded86956931fb4",
-    "tag": "v1.1.1"
+    "version": "1.2.0",
+    "commit": "24e06f39eebe9e73fe6f6a75b01001edb8462c7f",
+    "tag": "v1.2.0"
   }
 }

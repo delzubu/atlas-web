@@ -63,6 +63,9 @@
 
   /* Spacing / radius scale */
   --space-1: 4px;
+  --delay-pending: 300ms;
+  --delay-slow: 5s;
+  --motion-spin: 800ms;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;

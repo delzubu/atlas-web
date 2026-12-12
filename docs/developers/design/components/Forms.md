@@ -8,7 +8,7 @@ nav_exclude: true
 
 # Forms: Combobox, chips, DateField, Toasts, FieldConflictDialog
 
-[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/4a656981ba21c6139a3d3750e0cb76f8d706284a/docs/design/components/Forms.md)
+[Component reference]({{ site.baseurl }}{% link docs/developers/design/components/index.md %}) · [Source specification](https://github.com/delzubu/atlas-core/blob/409e6b566809f4360914f26517450d0271cd63c6/docs/design/components/Forms.md)
 
 The small controls an editing screen is made of (first used by an edition's board-task editor). They sit in the content
 region or an Inspector tab, never in the AppBar. Chrome stays quiet: 13px, `surface`, `border`; `accent` marks only focus
@@ -48,6 +48,11 @@ In a week, End of month, and Clear when set. The pill matching the value is pres
 `ToastProvider` once near the root, `useToasts().push(message, kind, action?)`. A toast is one line at the bottom centre
 with an optional text action ("Undo") and ×. Info and success go after 6 seconds; **errors stay** until dismissed. Use for
 the outcome of an action ("Saved 2 changes"), never for something the person has to decide.
+
+**Dialogs with a write in flight** (ux.md UX-43, [Pending]({{ site.baseurl }}{% link docs/developers/design/components/Pending.md %})): the submit button is busy ("Saving…", spinner) and cannot be
+pressed again. Esc or a click outside closes the dialog **without cancelling** the write; the object shows a pending mark and the
+outcome is a toast. A failed write's error toast carries **Reopen**, which restores the typed input, so the caller keeps the dialog's
+state. `ConfirmDialog` follows the same rule.
 
 ## FieldConflictDialog
 Shown when a save is refused because someone else changed the same fields (HTTP 409). A `SuiteModal` listing each field with

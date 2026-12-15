@@ -335,6 +335,8 @@ workspace or for all workspaces.
 
 - Nothing appears under the buttons. Outcomes are in **Runs** and in popup messages (toasts) at the bottom of the window.
 - While a command is running, its button carries a small blue dot.
+- A run that needs a decision (a tool to authorize, a question from the agent) while its conversation has no window open
+  asks in a popup message with the buttons: **Authorize** and **Skip**, or **Approve**, **Reject** and **Answer…**.
 - A run that **could not start** is a popup message, "<label> could not start: <reason>", and an entry in **Runs** marked as not
   started. Both carry one button: **Allow and run** when the assistant, the Atlas agent (tool commands) or the n8n hook (hook
   commands) is not yet allowed to use the person's Atlas apps; **Connect** when the agent session is not connected; **Run with

@@ -18,6 +18,7 @@ Most app work starts in `apps/<app>/`. Python services live in `api/` and React 
 4. [Explore SDK and integrations]({{ site.baseurl }}{% link docs/developers/sdk.md %})
 
 5. [Try a first integration]({{ site.baseurl }}{% link docs/developers/integration-example.md %})
+6. [Write your own workspace commands]({{ site.baseurl }}{% link docs/developers/workspace-commands.md %})
 
 ## Design system
 

@@ -13,7 +13,7 @@ Workspace gives people and agents a shared place to work on project files. Brows
 
 ## How to use Workspace
 
-1. Open an existing project from the welcome screen, create an empty one or choose **New project from template**. The project home shows its description, references, prompts and recent activity.
+1. Open an existing project from the welcome screen, create an empty one or choose **New project from template**. The project home shows its description, action buttons, references and recent activity.
 2. Use the file tree to open a document. Edit Markdown in the visual or source editor, or open a plan, map or model in its own app.
 3. Use comments to review work and examine file history or change sets to see what changed. Use **Look up** for the project’s configured knowledge sources.
 
@@ -28,10 +28,25 @@ Open a workspace from the welcome screen or with **Open workspace…** in the At
 | **Project header** | Read the description and see who last changed the project. Pin it with the star or use **⋯ → Set as personal project** to designate where your personal TODOs live. |
 | **TODO** | Review active items from the project’s saved plans, ordered by deadline. Expand an item for its notes and available completion, progress and ETA actions. Select the plan label to open the source in Planner. |
 | **Maps, plans and models** | Browse document cards and previews. **Details** opens a document’s Workspace view. **Open in** opens its own app. Use **New plan** or another available **New** button to create a document in this workspace. |
-| **Configuration** | Expand this section to see the project’s **References**, **Look up** sources and reusable **Prompts**. |
+| **Actions** | A row of buttons under the description that start the project’s saved work in the background. See [Workspace actions]({{ site.baseurl }}{% link docs/apps/workspace/actions.md %}). |
+| **Configuration** | Expand this section to see the project’s **References** and **Look up** sources. |
 | **Recent activity** | See the last eight changes. For the complete record and undo, open **Changes**. |
 
 Available document types depend on the apps in your deployment and your access. The cards also open documents stored in system folders such as `.plans/` or `.maps/`.
+
+## Work with an assistant
+
+Use Assistant when you want an agent to read, draft or change the project’s files while you keep working. Select the tab at the edge of the page or press **Ctrl+.** (**⌘+.** on macOS), then ask in your own words.
+
+1. Open the project first. The conversation belongs to this workspace, and every message tells the assistant where you are: the open document, your selection and whether you have unsaved changes. You do not need to say “in this file”. Save your edits before you send.
+2. Ask for the result as files in the project, such as a note or a plan, so it has a history. The assistant works with your own access, never more, and its changes appear in **Changes** as made by “you via Atlas agent”.
+3. Close the window and keep working if the request takes a while. Atlas tells you when it ends. When it finishes, the answer lists **what changed**. **Show** opens a change, and **Undo these changes** reverses them where the app can.
+
+The project’s `AGENTS.md` holds its standing instructions. The assistant is told which version is current, and when you edit the file during a conversation it reads it again on your next message. Each workspace keeps its own conversations, so moving to another project leaves the first one’s windows to wait for you. [Conversations and background runs]({{ site.baseurl }}{% link docs/apps/assistant/conversations.md %})
+
+### Start saved work with a button
+
+Work you ask for again and again can become an **action**: a file in the project’s hidden `.prompts/` folder that shows as a button on the project home. One click starts an assistant, one Atlas tool or an n8n workflow in the background, and the run is listed with its result and a Stop button. Choose which assistant runs it with the caret beside the button. See [Workspace actions]({{ site.baseurl }}{% link docs/apps/workspace/actions.md %}) to run and to write them.
 
 ## Group related files into a bundle
 

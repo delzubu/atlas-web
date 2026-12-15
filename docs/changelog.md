@@ -16,6 +16,8 @@ Select a date for the full release notes. A version ending in `.x` groups patch 
 
 | Date | Versions released | Summary description |
 | --- | --- | --- |
+| [2026.12.15]({{ site.baseurl }}{% link docs/changelog/2026-12-15.md %}) | Core: 1.6.0 | Project actions become buttons that start an assistant, a tool or an n8n workflow, and every Assistant conversation gets its own window and runs in the background. |
+| [2026.12.14]({{ site.baseurl }}{% link docs/changelog/2026-12-14.md %}) | Core: 1.5.x | Administrators can add assistants that run Claude Code, Codex or any agent as an n8n workflow. |
 | [2026.12.12]({{ site.baseurl }}{% link docs/changelog/2026-12-12.md %}) | Core: 1.5.0 | Administrators choose the assistants (ELITEA, Claude or OpenAI) people can use, each person allows an agent once, and replies can show what they used and cost. |
 | [2026.12.10]({{ site.baseurl }}{% link docs/changelog/2026-12-10.md %}) | Core: 1.4.x | Workspace’s full-screen slideshow navigates reliably. |
 | [2026.12.09]({{ site.baseurl }}{% link docs/changelog/2026-12-09.md %}) | Core: 1.4.0<br>Work: 1.2.0 | Apps show a wait where it was caused, and Oppos Overview groups opportunities by account, person, technology or deal. |

@@ -25,13 +25,41 @@ Under **Administration → Clients**, **Last used** shows when a self-registered
 
 Under **Administration → Assistants**, tenant administrators add the assistants that people can choose in the [Assistant]({{ site.baseurl }}{% link docs/apps/assistant.md %}) panel.
 
-1. Choose a protocol: ELITEA, Claude (Anthropic’s Messages API) or OpenAI (the Responses API, or an Azure OpenAI endpoint), then **Add assistant**.
+1. Choose a protocol: ELITEA, Claude (Anthropic’s Messages API), OpenAI (the Responses API, or an Azure OpenAI endpoint) or n8n agent ([see below](#n8n-agent-assistants)), then **Add assistant**.
 2. Name the assistant and choose its model, or for ELITEA the project, agent and version. Under **More settings**, add instructions, an icon and the roles that may use it.
 3. Choose **Who supplies the key**: each person, who enters their own key in the panel, or one shared key saved here. A shared key is masked after saving and cannot be read back. Leave **Tell the agent who is asking** on to send Claude and OpenAI a stable identifier derived from the person, never their email address.
 4. Choose the Atlas tools the assistant always has and those a person may add. Claude and OpenAI assistants can also carry **Prices (optional)**: what a million tokens of input, cached input, cache write and output cost, in a currency you choose. Prices let people show a cost for each reply.
 5. **Test** checks the form and makes one inexpensive call, with the shared key or with your own key from the panel. Then save.
 
 The first time a person uses an assistant that has Atlas tools, the panel asks them once to allow its agent to use their Atlas apps. A person’s page under **Users** lists **Agents allowed to use their Atlas apps** with **Disconnect**. In **Settings → Assistant**, set the default assistant, the order in the panel and the number of unused days after which a permission is forgotten (0 keeps it until it is disconnected).
+
+### n8n agent assistants
+
+An **n8n agent** assistant sends each request to an n8n workflow that runs the agent: Claude Code or Codex on each person’s own subscription, or any agent you build in n8n. Atlas composes the request, mints the person’s short-lived Atlas tokens and keeps the conversation in the panel. It calls only the workflow’s webhook, so it needs no n8n API key and no access to n8n’s executions.
+
+1. **The workflow**: the n8n address and the webhook path of the workflow, and the engine: Claude Code, Codex or your own. A Claude Code or Codex assistant may leave the model empty to let the engine pick one.
+2. **Credentials**: the webhook key and the subscription login each have a **who supplies it** setting. *Shared* is one value you save here for everyone, *person* means each person adds their own in the panel’s **Settings**, and *none* sends nothing. Under **More settings**, name the header the webhook key travels in. Nothing is assumed: with no header, the key is not sent. A shared subscription login is refused for Claude Code and Codex.
+3. **Atlas tokens**: name the header and prefix that carry the person’s Atlas tokens to the workflow, typically `Authorization` and `Bearer`.
+4. **Roles**: Claude Code and Codex subscriptions are personal and each person is bound by their plan’s terms, so those assistants are limited to administrators until you choose the roles.
+5. **Test** checks the form and makes one inexpensive call, then **Add assistant**.
+
+To run the Atlas skills natively in the agent, set `ASSISTANT_BUNDLE_KEY` on the deployment to a long random string. The Core deploy passes it on. In the workflow, keep the setting that saves no execution data, because n8n would otherwise keep every request together with its tokens.
+
+Atlas’s part is the assistant record and the webhook contract. The workflow and the agent runner are deployed separately, and the workflow must follow the contract in the [operator guide](https://github.com/delzubu/atlas-core/blob/core-v1.6.0/docs/assistant-integration.md). People then [create their own logins]({{ site.baseurl }}{% link docs/apps/assistant/subscription-agents.md %}).
+
+### Workflow hooks
+
+A [workspace action]({{ site.baseurl }}{% link docs/apps/workspace/actions.md %}) can call an n8n workflow instead of an assistant. The action’s file names the hook by its id, and only you say where it is. A file in a workspace never contains an address, because any writer of the workspace can edit it.
+
+Under **Workflow hooks** on the Assistants page, choose **Add hook**:
+
+1. **The hook**: its name. The id is made from it and shown once saved, because actions write `hook: <id>`. Under **More settings**, choose the roles that may run it and how long to wait, up to 540 seconds.
+2. **n8n webhook**: the `https://` address and the workflow’s webhook path. Under **More settings**, set the header and prefix that carry the Atlas tokens to the workflow.
+3. **Webhook key**: **shared**, a key you type once and Atlas sends in the header you name, or **none**. A hook has no per-person key.
+4. **Atlas apps**: the apps the workflow may act in. For each run the workflow receives the access of the person who started it to these apps, as short-lived tokens that Atlas never stores or logs. The workflow can therefore do there what that person can. An action can narrow the list and never widen it, and people are asked once to allow it. Register only workflows you trust with that access.
+5. **Test** pings the workflow, which should answer `{"pong": true}`. The full contract, including what the workflow returns, is in the [workspace actions specification](https://github.com/delzubu/atlas-core/blob/core-v1.6.0/docs/specs/workspace-actions.md).
+
+Removing a hook stops the actions that name it from running it, and people can still run those actions with an assistant. Run `atlas-assistant bootstrap` again after upgrading to Core 1.6.0, which registers the agent client that hooks use. [Set up assistants]({{ site.baseurl }}{% link docs/developers/deployment.md %}#set-up-assistants)
 
 ## Administration settings
 

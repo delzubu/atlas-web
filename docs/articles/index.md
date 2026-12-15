@@ -30,6 +30,7 @@ Follow these six articles in order, or start with the topic you need. A fictiona
 
 - [KB versus Search — which one to use?]({{ site.baseurl }}{% link docs/articles/kb-versus-search.md %}) — Choose between lightweight knowledge navigation and advanced semantic retrieval.
 - [Make Atlas your own: templates, playbooks and the library]({{ site.baseurl }}{% link docs/articles/make-atlas-your-own.md %}) — Preserve successful working methods and share reusable starting points.
+- [Assistants that keep working while you do]({{ site.baseurl }}{% link docs/articles/assistants-that-keep-working.md %}) — Run assistants in the background, turn repeated prompts into project buttons and choose from more kinds of agent.
 
 ## Search and retrieval
 

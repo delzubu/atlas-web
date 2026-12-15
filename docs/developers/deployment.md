@@ -62,12 +62,14 @@ Core 1.3.3 lets people drag an Outlook message into Workspace. Atlas reads the m
 
 Core 1.5.0 replaces the single assistant configuration with assistants that administrators manage in Identity. After upgrading:
 
-1. Run `atlas-assistant bootstrap` with the instance’s settings. It creates the Assistant’s storage containers, including the run queue storage for Claude and OpenAI, and registers the agent OAuth clients for ELITEA, Claude and OpenAI. It exits with an error if it cannot register them. Keep the redirect addresses of every app that shows the panel on the ELITEA client.
+1. Run `atlas-assistant bootstrap` with the instance’s settings. It creates the Assistant’s storage containers, including the run queue storage for Claude and OpenAI, and registers the agent OAuth clients for ELITEA, Claude, OpenAI, n8n (Core 1.5.1) and workflow hooks (Core 1.6.0). Run it again after each upgrade that adds a client. It exits with an error if it cannot register them. Keep the redirect addresses of every app that shows the panel on the ELITEA client.
 2. If the instance used an `assistant.<instance>.json` file, run `atlas-assistant config import` once to copy its assistants into Identity. Keys stay per person. Until an assistant exists in Identity, the file remains in use.
 3. Seed the Core library so the condensed Atlas skills are available to Claude and OpenAI.
 4. In Identity under **Administration → Assistants**, add the assistants and use **Test** on each. Claude and OpenAI need the Atlas MCP endpoints reachable from the vendor and a key allowed to use the model and the vendor’s remote MCP feature.
+5. For n8n assistants (Claude Code, Codex or your own workflow), deploy the n8n agents workflow and runner described in the operator guide, then set `ASSISTANT_BUNDLE_KEY` on the deployment so the agents can use the native Atlas skills. Add the assistant in Identity.
+6. For workspace actions, Claude and OpenAI runs already use the storage queue that tool and workflow actions need. Without it, starting such an action answers that background runs are not set up. To let actions call n8n, add the workflow under **Workflow hooks** in Identity.
 
-The chat-completions provider added in Core 1.3.5 is removed. [Assistants in Identity]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants) · [Operator guide](https://github.com/delzubu/atlas-core/blob/core-v1.5.0/docs/assistant-integration.md)
+The chat-completions provider added in Core 1.3.5 is removed. [Assistants in Identity]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants) · [Operator guide](https://github.com/delzubu/atlas-core/blob/core-v1.6.0/docs/assistant-integration.md)
 
 ## Add Hobby or Work
 

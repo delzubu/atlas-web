@@ -3,11 +3,19 @@ title: Assistant
 parent: Core
 grand_parent: Apps
 nav_order: 1
+has_children: true
+has_toc: false
 ---
 
 # Assistant
 
 Open Assistant to ask a question about your work or request a change while you have an Atlas page open. The panel can pass context from the page to a hosted agent. Your administrators choose which assistants you can use, and the actions an agent can take depend on its connected toolkits and your own permissions.
+
+Assistants also work without you watching. Several conversations can run at once in their own windows, and a project can offer one-click [workspace actions]({{ site.baseurl }}{% link docs/apps/workspace/actions.md %}) that start an assistant in the background and tell you when it is done.
+
+- [Conversations and background runs]({{ site.baseurl }}{% link docs/apps/assistant/conversations.md %}) · One window per conversation, the list of runs, Stop, docking and what happens when a background run needs you.
+- [Claude Code, Codex and n8n agents]({{ site.baseurl }}{% link docs/apps/assistant/subscription-agents.md %}) · Use an agent that runs on your own subscription, and create the login it needs.
+- [Set up assistants]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants) · For administrators: add assistants and workflow hooks in Identity.
 
 ## How to use Assistant
 
@@ -15,13 +23,15 @@ Open Assistant to ask a question about your work or request a change while you h
 2. Ask a question or describe the change you want. The conversation can include your current app, workspace and selection. Name any other document or workspace the agent should use.
 3. If prompted, authorise the relevant toolkit. When the agent finishes, review what changed and follow the links to inspect its work.
 
-Assistant uses the hosted agents and toolkits configured for your instance. Use **Threads** to resume a conversation or **New thread** to start another.
+Assistant uses the hosted agents and toolkits configured for your instance. Hover over the tab to choose an assistant or to open the list of conversations and background runs, where you can resume a conversation or start a new one.
 
 ## Choose an assistant
 
-Your administrators set up the assistants you can choose from in [Identity]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants). Each runs on ELITEA, Claude (Anthropic) or OpenAI, with its own name, icon, instructions and Atlas tools, and the tab shows the one you chose. When more than one is available, choose in **Settings → Agent**. Your next message then starts a new thread with that assistant.
+Your administrators set up the assistants you can choose from in [Identity]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants). Each runs on ELITEA, Claude (Anthropic), OpenAI or an n8n workflow, with its own name, icon, instructions and Atlas tools, and the tab shows the one you chose. When more than one is available, hover over the tab and choose one, or use **Settings → Agent**. A conversation keeps the assistant it started with, so choosing an assistant on another service starts a new conversation with your next message.
 
-Some assistants use each person’s own key: add yours in **Settings**. It is encrypted in your Atlas account, and Settings shows only that it is connected, as dots and the last four characters. Other assistants use a key your administrators manage, so there is nothing to enter.
+An n8n assistant can run Claude Code or Codex on your own subscription, or an agent your administrators built. See [Claude Code, Codex and n8n agents]({{ site.baseurl }}{% link docs/apps/assistant/subscription-agents.md %}).
+
+Some assistants use each person’s own key or login: add yours in **Settings**. It is encrypted in your Atlas account, and Settings shows only that it is connected, as dots and the last four characters. Other assistants use a key your administrators manage, so there is nothing to enter.
 
 ## Allow an assistant to use your Atlas apps
 
@@ -31,7 +41,7 @@ The permission stays until you choose **Disconnect** under **Settings → Access
 
 ## One thread per workspace
 
-A conversation belongs to the workspace where you started it, and its title shows the workspace. The window follows the workspace you are in: it shows that workspace’s thread, or its newest, or an empty one. Sending a request from another workspace starts a new conversation. **Threads** lists the current workspace’s threads first, then older ones saved before workspaces were recorded.
+A conversation belongs to the workspace where you started it, and its title shows the workspace. When you move to another workspace, the windows of the first step aside and return when you do. Sending a request from another workspace starts a new conversation. The list of conversations shows the current workspace’s first, then older ones saved before workspaces were recorded. [More about conversations]({{ site.baseurl }}{% link docs/apps/assistant/conversations.md %})
 
 ## See what a reply used
 

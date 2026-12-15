@@ -38,7 +38,7 @@ For example, the Knowledge base template asks for a title and subject. It create
 
 A template is a starting point, not a permanent constraint on the project. After creation, you can change its copied files as you would any other workspace files.
 
-Some templates provide reusable prompts in the project home. Others include starter plans, notes or references. What is available depends on the apps and library configured for your Atlas instance.
+Some templates provide saved work as buttons on the project home, called [workspace actions]({{ site.baseurl }}{% link docs/apps/workspace/actions.md %}). Others include starter plans, notes or references. What is available depends on the apps and library configured for your Atlas instance.
 
 See the [project template catalogue]({{ site.baseurl }}{% link docs/playbooks/templates.md %}) for examples.
 

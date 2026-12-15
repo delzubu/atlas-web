@@ -297,9 +297,10 @@ Export the open opportunities from the CRM and write them to data/opportunities.
 
 ### Run with assistant
 
-When a `tool` or `hook` command cannot run on this Atlas, the button offers to let an assistant follow its body instead. This
-happens when the app is not deployed, the hook does not exist, or the kind is not installed: the button then reads
-"… (with assistant)". The person always chooses this; it never happens automatically.
+When a `tool` or `hook` command cannot run on this Atlas, an assistant can follow its body instead. If the kind is not installed,
+the button itself reads "… (with assistant)" and runs that way. If Atlas refuses the run when it starts (the app is not deployed,
+the hook does not exist), the popup message and the run's entry in **Runs** offer **Run with assistant**. The person always
+chooses this; it never happens automatically.
 
 ## Who sees a command
 
@@ -332,7 +333,13 @@ workspace or for all workspaces.
 | Result | the summary, the result link, and for agent runs a link to the conversation |
 | Actions | **Stop** while it runs; **Run again** with the same values after a failure |
 
+- Nothing appears under the buttons. Outcomes are in **Runs** and in popup messages (toasts) at the bottom of the window.
 - While a command is running, its button carries a small blue dot.
+- A run that **could not start** is a popup message, "<label> could not start: <reason>", and an entry in **Runs** marked as not
+  started. Both carry one button: **Allow and run** when the assistant, the Atlas agent (tool commands) or the n8n hook (hook
+  commands) is not yet allowed to use the person's Atlas apps; **Connect** when the agent session is not connected; **Run with
+  assistant** when the kind cannot run here; otherwise **Try again**. Such entries are kept in the browser tab only, because
+  nothing ran; **×** removes one.
 - **Stop** ends an agent run's turn. For a tool or hook run it ends the run in Atlas, but a call that has already been sent is
   not recalled: whatever the tool or workflow already did stays done.
 - Atlas never retries a run on its own, because the tool or workflow may already have acted.

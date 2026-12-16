@@ -9,6 +9,9 @@ nav_order: 2
 
 Identity provides sign-in across an Atlas instance. Use Account to manage your own settings. Instance administrators use the administration area to manage users and grant access to apps.
 
+{: .note }
+[Operating Atlas → Configuration]({{ site.baseurl }}{% link docs/operating/configuration/index.md %}) describes every account and administration setting in detail: the workflow, each field's meaning, effect and validation.
+
 ## How to use Identity
 
 1. Sign in using a provider configured for your instance. If your identity is verified and needs approval, request an Atlas account and sign in again after approval.
@@ -19,11 +22,11 @@ App entitlements determine which actions you can take. Document apps also check 
 
 ## OAuth clients
 
-Under **Administration → Clients**, **Last used** shows when a self-registered client last obtained or refreshed a token and when the registration expires, where expiry is enabled. If a registration expires, its MCP host or app registers again the next time it connects. Clients registered by an administrator or a deployment have no automatic expiry. [Enable expiry for an existing deployment]({{ site.baseurl }}{% link docs/developers/deployment.md %}#upgrade-core)
+Under **Administration → Integrations → OAuth clients**, **Last used** shows when a self-registered client last obtained or refreshed a token and when the registration expires, where expiry is enabled. If a registration expires, its MCP host or app registers again the next time it connects. Clients registered by an administrator or a deployment have no automatic expiry. [Enable expiry for an existing deployment]({{ site.baseurl }}{% link docs/developers/deployment.md %}#upgrade-core)
 
 ## Assistants
 
-Under **Administration → Assistants**, tenant administrators add the assistants that people can choose in the [Assistant]({{ site.baseurl }}{% link docs/apps/assistant.md %}) panel.
+Under **Administration → Apps → Assistant → Connections**, tenant administrators add the assistants that people can choose in the [Assistant]({{ site.baseurl }}{% link docs/apps/assistant.md %}) panel.
 
 1. Choose a protocol: ELITEA, Claude (Anthropic’s Messages API), OpenAI (the Responses API, or an Azure OpenAI endpoint) or n8n agent ([see below](#n8n-agent-assistants)), then **Add assistant**.
 2. Name the assistant and choose its model, or for ELITEA the project, agent and version. Under **More settings**, add instructions, an icon and the roles that may use it.
@@ -63,7 +66,7 @@ Removing a hook stops the actions that name it from running it, and people can s
 
 ## Administration settings
 
-Instance administrators open **Administration → Settings** to manage options that apply across an app. A value entered here overrides the deployment’s value. Credentials are masked. Leave a masked value in place to keep it, or enter a replacement and select **Save**. To clear an override, choose **Reset to the deployment’s value** or **Remove**, as shown. If another administrator saved while you were editing, reload and review their changes before saving again.
+Instance administrators open an app's **App settings** tab (**Administration → Apps → *app***) to manage options that apply across the app. A value entered here overrides the deployment’s value. Credentials are masked. Leave a masked value in place to keep it, or enter a replacement and select **Save**. To clear an override, choose **Reset to the deployment’s value** or **Remove**, as shown. If another administrator saved while you were editing, reload and review their changes before saving again.
 
 ### Search settings
 

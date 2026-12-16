@@ -28,7 +28,7 @@ Every run is listed under **Runs** in [Conversations and background runs]({{ sit
 
 ## Run an action from the right-click menu
 
-An action can also work on **what you selected** or on **the item you right-click**, such as a plan task or a map object. Select text in a file, or right-click an item, and open **Commands**. The actions made for that place are listed there. The same menu has **Search**, with the places Look up can search, and the other entries of the place you clicked. An entry ending in **…** asks for its own inputs first.
+An action can also work on **what you selected** or on **the item you right-click** in any tool that works on the project’s content: a file in Workspace’s navigator, a plan task or resource, a knowledge-base article, a causal model’s variable, a UML diagram, a stakeholder, a character, a learning path or lesson, or a map object. Select text in a file, or right-click an item, and open **Commands**. The actions made for that place are listed there. The same menu has **Search**, with the places Look up can search, and the other entries of the place you clicked. An entry ending in **…** asks for its own inputs first.
 
 The action receives these values automatically. You are never asked for them.
 

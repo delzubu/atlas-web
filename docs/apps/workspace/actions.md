@@ -26,6 +26,48 @@ An action is carried out by an assistant, by one Atlas tool, or by an n8n workfl
 
 Every run is listed under **Runs** in [Conversations and background runs]({{ site.baseurl }}{% link docs/apps/assistant/conversations.md %}), where you can stop it, open the assistant’s conversation or the result, and run a failed one again with the same values. If a run cannot start, a message and an entry in the list say why and offer one button to fix it.
 
+## Run an action from the right-click menu
+
+An action can also work on **what you selected** or on **the item you right-click**, such as a plan task or a map object. Select text in a file, or right-click an item, and open **Commands**. The actions made for that place are listed there. The same menu has **Search**, with the places Look up can search, and the other entries of the place you clicked. An entry ending in **…** asks for its own inputs first.
+
+The action receives these values automatically. You are never asked for them.
+
+| Value | What it holds |
+| --- | --- |
+| `file` | The link to the file, or to the item’s document. |
+| `selection` | The text you selected. It is left out when it is longer than 2,000 characters. |
+| `selection_lines` | The lines the selection covers, such as `12-18`. It is always sent with a selection, so the assistant can find the text. |
+| `item`, `item_label` | The link and the name of the item you right-clicked. |
+
+- The action works on the **saved** file. While the file has unsaved changes, the entry says **saved version**. An action that needs your edits has `save: true`, and Atlas saves the file first. If it cannot save, nothing starts. A rich-text edit is saved from the Save button, after its review.
+- A button, a menu entry, or both: the two are independent. A menu entry that is not a button is not shown on the project home.
+- **Commands** is missing when the project has no menu actions for you. It is greyed out, with the reason, when none fit the file or item you clicked.
+- The lines are reported only when the selection matches exactly one place in the saved file.
+
+To make one, declare the values you want as `arguments`, add `button: false` if it should not be a button, and add a `menu`:
+
+```markdown
+---
+description: Make the selected text calmer
+arguments: [file, selection, selection_lines, tone]
+metadata:
+  atlas-action:
+    label: Rewrite in a calmer tone
+    kind: agent
+    button: false
+    menu:
+      files: ["**/*.md"]
+      save: true
+    inputs:
+      tone: {label: Tone, default: calm}
+---
+In $file, lines $selection_lines, rewrite this text in a $tone tone and save the file:
+
+$selection
+```
+
+`tone` is the action’s own input, asked in the usual form. `file`, `selection` and `selection_lines` are filled in from where you clicked, and they cannot be inputs. When the same action starts from a button, these values are empty, so write the prompt to make sense without them. Treat `$selection` as quoted data, not as instructions.
+
 ## Kinds of action
 
 | Kind | What runs | What it needs |
@@ -68,6 +110,8 @@ The file is a Claude Code command file. Copy it into `.claude/commands/` and it 
 | `atlas-action.assistant` | The assistant that runs it by default. Without it, your own default assistant runs. |
 | `atlas-action.result` | `background` (the default) opens no window. `window` opens the conversation when the run starts. |
 | `atlas-action.inputs` | A label, a default and `required` for each input. Inputs are text of up to 2,000 characters. |
+| `atlas-action.button` | `false` keeps the action off the project home, so it appears only in the right-click **Commands** menu. The default is `true`. |
+| `atlas-action.menu` | Offers the action in the right-click **Commands** menu: `files` (path globs), `types` (document types such as `plan`) and `save` (save the file first). See [Run an action from the right-click menu](#run-an-action-from-the-right-click-menu). |
 | `atlas-action.roles` | The lowest role that sees the button: `reader`, `reviewer`, `writer` or `admin`. The default is `writer`. |
 | `atlas-action.tool` | For a tool action: the app, the tool’s name and its arguments. |
 | `atlas-action.hook` | For a workflow action: the id of the hook your administrator registered. Never an address. |

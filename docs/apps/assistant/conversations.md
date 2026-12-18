@@ -38,6 +38,30 @@ Open **Conversations and background runs** from the tab, or from the command pal
 
 A run that could not start is listed as not started, with the reason and one button: **Allow and run** when the assistant has not yet been allowed to use your Atlas apps, **Connect** when your agent session is not connected, **Run with assistant** when a tool or workflow is not available here, or **Try again**. **×** removes the entry.
 
+## What Atlas keeps for a conversation
+
+When an agent that supports it finishes a run, Atlas keeps the run’s findings for the conversation: short summaries, with links to their sources and the revision of each source. In later turns of the same conversation the assistant can read them, so it does not repeat a search it has already done.
+
+You never see this memory on screen. It belongs to one conversation and one person: it is not shared with your other conversations or with anyone else, and it is stored under your account in the Assistant’s own storage, never in your workspace files.
+
+A finding is reused only while it is fresh. Its recorded source revisions must still match the sources, and it must be no older than the reuse age, 7 days by default (administrators can change it). Otherwise the assistant searches again.
+
+| What is kept | Who sees it | How long |
+|---|---|---|
+| The conversation and its messages | You | Until you delete it, or until it expires if your administrators set an inactivity period |
+| Findings of its runs | The assistant, in this conversation only | As long as the conversation |
+| An agent’s working data for a run | Nobody on screen | 7 days after the run ends by default |
+
+## Deleting a conversation
+
+Select the bin on a conversation in the list. It asks you to confirm: **Delete this conversation? Its messages and what the assistant kept for it are removed.** Deleting removes the conversation with its history, its findings and the data of its runs. A run that is still working or waiting is stopped first, and it says so in the confirmation. Deleting cannot be undone. Files an agent wrote into a workspace stay, because they are yours.
+
+Atlas does not delete what a model provider may hold on its own side, for example an ELITEA conversation or the responses OpenAI stores. The n8n runner removes its own working files itself (see [what the runner keeps]({{ site.baseurl }}{% link docs/apps/assistant/subscription-agents.md %})).
+
+### Conversations that are not used
+
+If your administrators set an inactivity period, a conversation nobody has used for that long is deleted the same way. This is off unless an administrator turns it on. A conversation with a run that is still working or waiting for an answer is not removed.
+
 ## The run card
 
 When an agent that reports back (an n8n assistant on agent contract version 2) works on your request, its turn shows a card:

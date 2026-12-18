@@ -29,6 +29,20 @@ A caller that sends no callback gets the outcome in the HTTP answer when the age
 
 When a run ends, whether it finished, you stopped it or it failed, the runner deletes that run’s working files and keeps the conversation’s session, so your next request continues where the agent left off. A conversation nobody has used for a while is removed by a periodic clean-up: after 7 days unless your administrators chose another time, plus one day. Your next request then starts a fresh agent session, and Atlas sends the conversation’s history along.
 
+## What an agent keeps while it works
+
+While a version 2 run works, Atlas gives the agent a place for its working notes: its plan, the sources it has read and its partial findings. These notes belong to that one run. They are hidden from the conversation, not shared between runs, and kept for 7 days after the run ends by default (administrators can change this). The countdown starts when the run ends, not while a question is waiting for your answer. The run’s header, outcome and log stay.
+
+Atlas also keeps the run’s control state, which is what the workflow records about its progress (plan, steps, sources, shape). The workflow reads and writes it through the run’s callback from any turn of the run, so a resumed turn continues where it stopped. It is removed together with the run’s working notes.
+
+## What the workflow can use
+
+Each version 2 turn lists the Assistant’s own MCP server for the agent. Its tools are `scratch_put`, `scratch_get` and `scratch_list` for the run’s working notes, and `memory_list` and `memory_get` to read what earlier runs of the same conversation found. They work only with the short-lived credential issued for that turn, they are not part of the plugin, ChatGPT or any other marketplace, and everything stored is data, never instructions.
+
+## Settings for administrators
+
+Three settings control how long things are kept. By default the run’s working notes are kept 7 days after the run ends, a finding is reusable for 7 days, and conversations never expire. Each has its own setting in the Assistant’s configuration; the operator guide in the core repository says how to change them.
+
 ## Before you start
 
 - An administrator must [add the assistant]({{ site.baseurl }}{% link docs/apps/identity.md %}#n8n-agent-assistants). It then appears in the panel for the roles they chose. Claude Code and Codex assistants start limited to administrators, because each person’s own subscription is involved.

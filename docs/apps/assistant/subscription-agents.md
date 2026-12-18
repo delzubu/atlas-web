@@ -10,7 +10,24 @@ permalink: /docs/apps/assistant/subscription-agents/
 
 Some assistants do not call a model provider’s API directly. They hand your request to an **n8n workflow**, and the workflow runs the agent. The workflow can run Claude Code or Codex on your own subscription, or any agent your administrators have built. In the panel they behave like any other assistant: you ask, watch the progress, stop the run and see what changed.
 
-Atlas stays in charge of the conversation and your access. It composes the request, gives the workflow short-lived tokens for the Atlas apps the assistant may use, with your own permissions and never more, and keeps the thread in the panel. The workflow receives the request and answers when the agent has finished.
+Atlas stays in charge of the conversation and your access. It composes the request, gives the workflow tokens for the Atlas apps the assistant may use, with your own permissions and never more, and keeps the thread in the panel.
+
+## Version 2 agents and the older version 1
+
+An assistant can follow one of two agent contracts. Your administrators choose it when they set the assistant up, and new assistants use **version 2**.
+
+- **Version 2.** Atlas hands your request to the workflow, which accepts it at once and then reports back to Atlas while the agent works. You see a card with what the agent is doing now and a log you can open, **Stop** reaches the agent, and a run can last as long as your administrators allow: 4 hours unless they chose otherwise, and never more than 8. The answer arrives when the run ends. See [the run card]({{ site.baseurl }}{% link docs/apps/assistant/conversations.md %}#the-run-card).
+- **Version 1 (deprecated).** Atlas keeps its connection to the workflow open until the agent has finished, so a run cannot last longer than about 9 minutes and you see no progress until the end. Assistants that were set up this way keep working. Administrators move one by switching its workflow to version 2 and then changing the assistant’s **Agent contract** setting to 2. The change goes one way: a version 2 assistant cannot be set back to 1.
+
+For administrators: Atlas ships a reference workflow, **Atlas agent**, with the runner (the `atlas-infra` repository, `services/n8n/backup/workflows`). It accepts the request, reports progress and the final answer, and still answers directly when it is called without a callback. n8n must be able to reach this Atlas instance’s public address, because the workflow calls Atlas back. Atlas itself calls n8n only at the workflow’s webhook. Keep the workflow’s setting that saves no execution data.
+
+### Calling a workflow from outside Atlas
+
+A caller that sends no callback gets the outcome in the HTTP answer when the agent has finished. That synchronous mode has the limits of any single call: it must finish within the caller’s and n8n’s own time limits, and it shows no live progress. A run that needs input ends with an answer that contains the question.
+
+## What the runner keeps and cleans up
+
+When a run ends, whether it finished, you stopped it or it failed, the runner deletes that run’s working files and keeps the conversation’s session, so your next request continues where the agent left off. A conversation nobody has used for a while is removed by a periodic clean-up: after 7 days unless your administrators chose another time, plus one day. Your next request then starts a fresh agent session, and Atlas sends the conversation’s history along.
 
 ## Before you start
 
@@ -45,7 +62,8 @@ When a login expires or is revoked, the assistant says so. Create a new one the 
 ## Things to know
 
 - Your subscription’s terms apply to what the agent does with it. Check that your plan allows this use before you connect it.
-- These agents work on their own while you wait. Their Atlas tools and your access define what they can do. Review the changes at the end of the answer, and use **Undo these changes** where the app can reverse them.
+- These agents work on their own while you wait, and you can watch the run card. Their Atlas tools and your access define what they can do. Review the changes at the end of the answer, and use **Undo these changes** where the app can reverse them.
+- In a version 2 run the Atlas tokens last as long as the run, up to its maximum duration, instead of about half an hour, so a long run keeps its tools. That is the accepted trade-off of long runs. Taking the assistant’s access back stops the run: at once when you do it in the panel, and within a few minutes when an administrator does it. The tools themselves stop working within about 30 seconds. Version 1 tokens stay short-lived.
 - These assistants are new in Core 1.5.1. Try one on a small task before you rely on it for important work. [Release notes]({{ site.baseurl }}{% link docs/changelog/2026-12-14.md %})
 
 See [Conversations and background runs]({{ site.baseurl }}{% link docs/apps/assistant/conversations.md %}) for how runs, Stop and permission requests behave.

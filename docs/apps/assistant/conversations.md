@@ -38,9 +38,22 @@ Open **Conversations and background runs** from the tab, or from the command pal
 
 A run that could not start is listed as not started, with the reason and one button: **Allow and run** when the assistant has not yet been allowed to use your Atlas apps, **Connect** when your agent session is not connected, **Run with assistant** when a tool or workflow is not available here, or **Try again**. **×** removes the entry.
 
+## The run card
+
+When an agent that reports back (an n8n assistant on agent contract version 2) works on your request, its turn shows a card:
+
+- the run’s state as a mark and a word (**Waiting**, **Running**, **Needs you**, **Done**, **Failed**, **Stopped** or **Expired**) and how long it has run;
+- a **status line** with what the agent is doing now, which the agent replaces as it goes;
+- **Run log**, which you open to read what the agent reported along the way, oldest first, as plain text. It loads when you open it and follows the run while it works;
+- **Stop**, which reads **Stopping…** until Atlas has answered.
+
+After the run ends the card stays under your message with one sentence: how long it took, that you stopped it, or why it failed. The agent’s answer is the reply in the thread, shown once, and the log stays on the card. In **Runs**, such a run shows its status line, and a tool or workflow run opens as a card when you select its name.
+
 ## Stop
 
 **Stop** is always there, in the window and in the list. It ends the wait at once, whatever the agent is doing, and you can ask again straight away. Anything the agent already saved stays in the document’s history. For a tool or workflow run, Stop ends Atlas’s wait. A call already on its way is not called back, and what it changed stays.
+
+For a version 2 agent the run ends as **Stopped** at once and the card says **Stopped by you**. The agent itself learns of it at its next report, within about two minutes, and then stops. The conversation’s session is kept, so your next request continues the conversation.
 
 ## When a run needs you
 

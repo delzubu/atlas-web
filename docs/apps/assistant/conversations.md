@@ -101,3 +101,15 @@ A Claude Code assistant that your administrator has allowed to use helpers can w
 
 Stop works as always: it ends the whole run, and the helpers with it. Helpers read the sources they are given and nothing else; they cannot change your data or ask you anything, only the main agent can. The administrator sets how many run at once.
 
+## When the agent asks a question
+
+A Claude Code assistant can stop and ask you what you want when it cannot go on without knowing, for example whether a research question is about a state’s internal economy or its trade abroad. It asks rarely: usually it states an assumption, carries on and says so in the run.
+
+- The question appears as a **card** in the conversation, with a choice for each suggested answer, **Something else** for your own words, and the agent’s suggestion marked. If several sources ask at once you get one card with a part for each, and **Send answer** answers them all.
+- You can also just type in the message box. While a card is open, what you type is your answer.
+- The agent waits for about three minutes for a quick answer. After that it stops, the run is marked **Waiting for your answer**, and nothing is running or costing anything. Answer whenever you like: the agent continues from where it was, and the work it had finished is not done again. If the work was split among several sources, only the one that asked waits.
+- The question and your answer stay in the conversation history.
+- If you leave it, the question **expires** after the time your administrator set (three days unless changed). The run then ends as **Expired**, and what the agent had found so far is kept in the conversation.
+- **Stop** ends a waiting run at once, and nothing continues.
+
+An answer is information about what you want. The agent does not take it as a new instruction to change how it works.

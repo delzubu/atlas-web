@@ -91,3 +91,13 @@ Atlas apps need no such step once you have [allowed the assistant]({{ site.baseu
 ## If something fails
 
 If a request could not be sent, or failed, use **Edit and retry** to put the text back. The message says what failed without repeating the vendor’s own text. A failed ELITEA run can also be opened there.
+
+## When an agent searches several sources at once
+
+A Claude Code assistant that your administrator has allowed to use helpers can work on several sources in parallel, for example one knowledge base each. The run card then shows:
+
+- a line when a source starts (**Started: Research KB**) and when it ends (**Finished: Research KB**, or **Failed: …**), each linking to the source when it has an address;
+- a status line that counts them: **3 sources running**, then **3 of 3 sources done**.
+
+Stop works as always: it ends the whole run, and the helpers with it. Helpers read the sources they are given and nothing else; they cannot change your data or ask you anything, only the main agent can. The administrator sets how many run at once.
+

@@ -11,6 +11,7 @@ has_toc: false
 
 Hobby brings together tools for worldbuilding, tabletop campaigns, and personal learning.
 
+- [DM]({{ site.baseurl }}{% link docs/apps/dm.md %}) · Play an adventure with an AI game master that remembers the campaign.
 - [Languages]({{ site.baseurl }}{% link docs/apps/languages.md %}) · Practise vocabulary, phrases, and grammar.
 - [Map]({{ site.baseurl }}{% link docs/apps/map.md %}) · Explore the Greyhawk world map.
 - [Mapper]({{ site.baseurl }}{% link docs/apps/mapper.md %}) · Create and edit vector maps for towns, sites, and buildings.

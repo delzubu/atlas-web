@@ -16,6 +16,7 @@ Select a date for the full release notes. A version ending in `.x` groups patch 
 
 | Date | Versions released | Summary description |
 | --- | --- | --- |
+| [2026.12.20]({{ site.baseurl }}{% link docs/changelog/2026-12-20.md %}) | Hobby: 2.0.0, 2.0.x | Hobby adds DM, an AI game master that remembers a campaign, with adventures, mechanics and a living world, and NPC and DM share one rules package. |
 | [2026.12.15]({{ site.baseurl }}{% link docs/changelog/2026-12-15.md %}) | Core: 1.6.0 | Project actions become buttons that start an assistant, a tool or an n8n workflow, and every Assistant conversation gets its own window and runs in the background. |
 | [2026.12.14]({{ site.baseurl }}{% link docs/changelog/2026-12-14.md %}) | Core: 1.5.x | Administrators can add assistants that run Claude Code, Codex or any agent as an n8n workflow. |
 | [2026.12.12]({{ site.baseurl }}{% link docs/changelog/2026-12-12.md %}) | Core: 1.5.0 | Administrators choose the assistants (ELITEA, Claude or OpenAI) people can use, each person allows an agent once, and replies can show what they used and cost. |

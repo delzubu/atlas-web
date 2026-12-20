@@ -7,9 +7,9 @@
   },
   "hobby": {
     "repository": "delzubu/atlas-hobby",
-    "version": "1.1.1",
-    "commit": "e7bfa2c14e64fcc141e208a71bbae3d06acf864e",
-    "tag": "v1.1.1"
+    "version": "2.0.1",
+    "commit": "03eab7213c966dfc55bf828c374557b1cdb21ca0",
+    "tag": "v2.0.1"
   },
   "work": {
     "repository": "delzubu/atlas-work",

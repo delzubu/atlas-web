@@ -157,6 +157,22 @@ Set the in-world date to advance to. Review what factions might do and which clo
 
 Playbook ID `npc-faction-turn`.
 
+## Run an adventure
+
+### Run a DM session
+{: #dm-play }
+
+Ask the agent to continue or start a campaign. It follows a short router that opens the campaign, then picks one small procedure for what is happening now: a scene, an uncertain outcome or fight, an actor speaking in character, time passing, a judgement about the world, or a review when the party missed a route.
+
+Playbook IDs `dm-play`, `dm-start-resume`, `dm-scene`, `dm-check`, `dm-actor`, `dm-background`, `dm-assess` and `dm-review`.
+
+### Design an adventure
+{: #rpg-design-adventure }
+
+Give the agent a brief. It designs the structure (a dungeon, an investigation, a social conflict or a mix), the scenes, a run sheet and revisions of a single scene, each as its own step, and reuses the NPC playbooks for the people. The result is saved as the adventure DM runs.
+
+Playbook IDs `rpg-design-adventure`, `rpg-adventure-structure`, `rpg-adventure-scenes`, `rpg-adventure-runsheet` and `rpg-adventure-revise-scene`.
+
 ## Personalisation
 
 ### Customise a mascot

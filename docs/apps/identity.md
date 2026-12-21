@@ -36,6 +36,14 @@ Under **Administration → Apps → Assistant → Connections**, tenant administ
 
 The first time a person uses an assistant that has Atlas tools, the panel asks them once to allow its agent to use their Atlas apps. A person’s page under **Users** lists **Agents allowed to use their Atlas apps** with **Disconnect**. In **Settings → Assistant**, set the default assistant, the order in the panel and the number of unused days after which a permission is forgotten (0 keeps it until it is disconnected).
 
+### Levels
+
+Claude, OpenAI and n8n assistants can carry **Profiles**: up to three levels, `low`, `medium` and `high`, each with a `model` and an optional `effort`, for example `{"low": {"model": "..."}, "high": {"model": "...", "effort": "high"}}`. People choose a level for each chat in the panel (new chats start on low), and apps that start a run for you, such as DM’s designer, ask for one. A level you do not declare resolves to the nearest one you do (the lower on a tie). An assistant with no profiles runs on its own model and effort.
+
+### Assistants per app
+
+Under **Settings → Assistant**, **Assistants per app** has one row per installed app. For each app choose **All assistants**, **All allowed** (the assistants whose Atlas tools name that app), **None**, or **Only these, in order**. With the last, tick the assistants and use Up and Down: the first is the app’s default, and a person can pick another of the list, which is remembered for that app. An app that starts runs for you, such as DM, uses the first assistant of its list.
+
 ### n8n agent assistants
 
 An **n8n agent** assistant sends each request to an n8n workflow that runs the agent: Claude Code or Codex on each person’s own subscription, or any agent you build in n8n. Atlas composes the request, mints the person’s short-lived Atlas tokens and keeps the conversation in the panel. It calls only the workflow’s webhook, so it needs no n8n API key and no access to n8n’s executions.

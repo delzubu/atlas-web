@@ -29,6 +29,8 @@ Assistant uses the hosted agents and toolkits configured for your instance. Hove
 
 Your administrators set up the assistants you can choose from in [Identity]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants). Each runs on ELITEA, Claude (Anthropic), OpenAI or an n8n workflow, with its own name, icon, instructions and Atlas tools, and the tab shows the one you chose. When more than one is available, hover over the tab and choose one, or use **Settings → Agent**. A conversation keeps the assistant it started with, so choosing an assistant on another service starts a new conversation with your next message.
 
+Some assistants offer levels, **low**, **medium** and **high**, that your administrators tied to a model and an effort: choose one for each chat in the panel (new chats start on low). Your administrators can also limit the assistants an app offers or name its default, so the list can differ from one app to another ([Assistants per app]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants-per-app)).
+
 An n8n assistant can run Claude Code or Codex on your own subscription, or an agent your administrators built. See [Claude Code, Codex and n8n agents]({{ site.baseurl }}{% link docs/apps/assistant/subscription-agents.md %}).
 
 Some assistants use each person’s own key or login: add yours in **Settings**. It is encrypted in your Atlas account, and Settings shows only that it is connected, as dots and the last four characters. Other assistants use a key your administrators manage, so there is nothing to enter.

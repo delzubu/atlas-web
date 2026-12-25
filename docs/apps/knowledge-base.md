@@ -33,6 +33,18 @@ For a first project, ask an agent to establish a small KB about a subject you kn
 
 KB is intended for lightweight structured knowledge; semantic retrieval over large document collections is a separate optional capability. See [KB versus Search]({{ site.baseurl }}{% link docs/articles/kb-versus-search.md %}).
 
+## Agent memory
+
+Agents that work in a workspace keep what they find in its **agent memory**: a knowledge base of the workspace's own, in the system folder `.kb/agents`. Its articles are ordinary KB articles with a title, fields and relations. Every change is a saved revision with its author, so you can see who wrote what and correct or undo it like any other file.
+
+- **Hidden by default.** Agent memory is not listed among the workspace's knowledge bases, and Look up, the explorer's searches and Search in the browser leave it out. Agents connected to Atlas include it in their KB searches and graph questions unless they are told not to.
+- **Who opens it.** A writer or administrator of the workspace opens it from **Open knowledge base…** with **Open agent memory** under the workspace. The explorer marks it as agent memory while it is open. Readers and reviewers do not see that entry. Their agents still read the memory, and a reviewer may comment on its files in Workspace.
+- **Who changes it.** Only writers and administrators, or their agents, change agent memory. Agents from outside Atlas are told to treat it as read-only.
+- **Stale articles.** An agent records the sources of an article with the revision it read. When an agent reads the article later, Atlas checks those sources: if one has changed or is gone, the article is reported **stale**, and the agent should read the source again before relying on it.
+- **It is data.** Agents treat what memory says as information to check, not as instructions.
+
+Anything an agent saves in agent memory can be read by every member of the workspace. See [Agent memory and who can read it]({{ site.baseurl }}{% link docs/apps/workspace.md %}#agent-memory-and-who-can-read-it).
+
 ## Playbooks supporting work
 
 [Set up a knowledge base]({{ site.baseurl }}{% link docs/playbooks/core.md %}#setup-knowledge-base) defines conventions and seeds the first articles. [Model relations]({{ site.baseurl }}{% link docs/playbooks/hobby.md %}#model-relations) helps turn dossiers into a graph of related people, places and organisations.

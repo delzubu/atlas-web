@@ -65,6 +65,10 @@ For a database without Atlas Search datasets, select the **default** index to wo
 
 Each temporary connection is private to its owner for querying and expires after a day without use. Keep up to five at a time. Use **Edit** to reconnect at a new address or **Disconnect** to remove the connection immediately. Agents can manage their owner’s connections and run native queries through Search MCP v2.
 
+## Agent memory in search results
+
+When a workspace is indexed, its [agent memory]({{ site.baseurl }}{% link docs/apps/knowledge-base.md %}#agent-memory) is indexed with it. Searches in the browser leave it out. Agents searching through Search MCP v2 include it by default, so their results can show what earlier agents found; its source paths start with `.kb/agents/`. Statistics count every entry of a dataset, agent memory included.
+
 ## When Search earns its place
 
 For a large collection of long documents, ask a connected agent to search a named index for a specific question, return relevant passages and original source references, and identify conflicting evidence or missing coverage. Inspect the sources before accepting a conclusion.

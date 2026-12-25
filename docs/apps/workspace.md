@@ -140,6 +140,15 @@ ws-tool --project quarterly-review --ref main migrate-layout
 
 The maps, plans and models appear in the project home as before; their folders are in the system folders, hidden unless **Show system files** is on. Anyone with a local checkout should `ws-tool git pull`.
 
+## Agent memory and who can read it
+
+A workspace keeps its agents' findings in **agent memory**, the system folder `.kb/agents` (see [Knowledge base]({{ site.baseurl }}{% link docs/apps/knowledge-base.md %}#agent-memory)). It is part of the workspace:
+
+- An **export**, a **clone** of the workspace and a **snapshot** include agent memory like any other folder.
+- **Publishing never includes it**, whatever the publishing rules say, and the archive target's zip leaves it out.
+
+**Who can read what an agent saves.** Whatever an agent writes into a workspace, in agent memory or in any other file, can be read by every member of the workspace. That includes what the agent learned from sources a member could not open themselves, such as a document only its user may read. Atlas accepts this risk by design: memory is shared so that the next agent does not have to repeat the work. Before you let an agent work from confidential sources, check who the workspace's members are, and remove anything that should not stay there; its history is kept as for any other file.
+
 ## Try it with an agent
 
 Start with a small shared document, ask an agent to draft it and review the result through comments. Then ask the agent to address the comments and inspect the revisions. [Your first shared project]({{ site.baseurl }}{% link docs/getting-started/first-project.md %}) provides a reproducible exercise with sample files.

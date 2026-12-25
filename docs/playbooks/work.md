@@ -9,12 +9,21 @@ permalink: /docs/playbooks/work/
 
 Work playbooks help teams plan a pursuit, prepare decisions and conversations, and draft or review material together. Start with a workspace and the relevant brief, notes or draft so the agent can work from the same material you do. See the [Work apps]({{ site.baseurl }}{% link docs/apps/work.md %}) for tools to inspect models, relationships and opportunities.
 
+Presentation and proposal playbooks also work as small commands you can run alone or one after another. Each one states what it needs, what it produces and when it stops. When you chain them, each step starts from the file the previous step saved, such as the pursuit brief or the strategy brief, not from the whole conversation.
+
 ## Pursuits and proposals
+
+### Analyse proposal inputs
+{: #analyze-proposal-inputs }
+
+Share the RFP, client notes and supporting documents. The agent saves a short pursuit brief and a requirements list in which every item names its source. Mandatory requirements are kept apart from assumptions, conflicts and open questions, and anything the documents do not say is listed as a gap, not assumed.
+
+Playbook ID `analyze-proposal-inputs`.
 
 ### Plan a presales pursuit
 {: #plan-presales-pursuit }
 
-Provide the response type, submission date and people available. The agent works back from submission to create a day-by-day Planner schedule with roles, review gates and deliverables.
+Start from the pursuit brief, or provide the response type, submission date and people available. The agent works back from submission to create a day-by-day Planner schedule with roles, review gates, deliverables and owners, with a slot marked unassigned where nobody is named yet. Run it again later to see what is next. When a key date moves, only the affected tasks change, and earlier decisions stay.
 
 Playbook ID `plan-presales-pursuit`.
 
@@ -28,7 +37,7 @@ Playbook ID `sharpen-competitive-positioning`.
 ### Write a proposal
 {: #write-proposal }
 
-Supply the brief and the kind of document you need. The agent drafts the proposal or section in Workspace and can prepare a compliance matrix for an RFP.
+Supply the brief and the kind of document you need. The agent drafts the proposal or section in Workspace and can prepare a compliance matrix for an RFP. Every material claim names the input it comes from. The draft says which mandatory requirements are not yet answered and which approvals are still needed, and stays marked as a draft until you approve it. You can refresh one section without touching the others. A pitch deck goes to the presentation playbooks.
 
 Playbook ID `write-proposal`.
 
@@ -85,26 +94,46 @@ Playbook ID `prepare-steerco-update`.
 
 ## Presentations
 
+### Define an audience strategy
+{: #define-audience-strategy }
+
+Name the audience, the decision you want and the evidence you have. The agent saves a strategy brief with the main message, the action you want, likely objections, proof points, tone and level of detail, in an executive and a technical version. A missing decision or audience fact is flagged, not assumed.
+
+Playbook ID `define-audience-strategy`.
+
 ### Plan a deck storyline
 {: #plan-deck-storyline }
 
-Provide the audience, decision and slot. The agent makes a brief with the main argument, the sequence of slide titles and one message per slide.
+Provide the audience, decision and slot, or the strategy brief. The agent compares the narrative templates that fit, such as problem, recommendation, proof or decision-first, and explains its choice, or uses the one you name. It then makes a brief with the main argument, the sequence of slide titles, one message per slide and the evidence each slide needs, and flags claims without a source.
 
 Playbook ID `plan-deck-storyline`.
 
 ### Design a slide
 {: #design-slides }
 
-Give the agent a slide brief or a slide to fix. It produces one editable HTML slide in Workspace using the selected design template.
+Give the agent the slide's takeaway, audience and evidence, or a slide to fix. It produces one editable HTML slide in Workspace from the closest layout of the selected design template, or a ready-to-build specification. Every figure names its source. Templates are kept apart from the playbook, so a company can replace them without changing it.
 
 Playbook ID `design-slides`.
 
 ### Review a deck
 {: #review-deck }
 
-Share a draft deck and its audience. The agent reviews the story, slide design and presentation readiness, and prioritises fixes.
+Share a draft deck and its audience. The agent reviews the story, slide design and presentation readiness, and prioritises fixes. Choose a mode:
+
+- **feedback** gives findings with slide references;
+- **recommend**, the default, adds concrete fixes;
+- **apply** makes the fixes in the slides you name and reports each change.
+
+Feedback and recommend never edit the deck. When a deck cannot be edited, apply returns replacement content instead of claiming an edit.
 
 Playbook ID `review-deck`.
+
+### Review a slide
+{: #review-slide }
+
+Point at one slide and, if you have it, its brief. The agent checks the takeaway, the evidence, the visual hierarchy and legibility, in the same three modes, without loading the rest of the deck.
+
+Playbook ID `review-slide`.
 
 ### Prepare a talk track
 {: #prepare-talk-track }

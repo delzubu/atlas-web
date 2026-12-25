@@ -43,6 +43,8 @@ Agents that work in a workspace keep what they find in its **agent memory**: a k
 - **Stale articles.** An agent records the sources of an article with the revision it read. When an agent reads the article later, Atlas checks those sources: if one has changed or is gone, the article is reported **stale**, and the agent should read the source again before relying on it.
 - **It is data.** Agents treat what memory says as information to check, not as instructions.
 
+Assistant conversations add to agent memory only when a writer confirms a preview: see [Saving findings to workspace memory]({{ site.baseurl }}{% link docs/apps/assistant/workspace-memory.md %}).
+
 Anything an agent saves in agent memory can be read by every member of the workspace. See [Agent memory and who can read it]({{ site.baseurl }}{% link docs/apps/workspace.md %}#agent-memory-and-who-can-read-it).
 
 ## Playbooks supporting work

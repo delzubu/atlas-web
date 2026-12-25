@@ -15,6 +15,7 @@ Assistants also work without you watching. Several conversations can run at once
 
 - [Conversations and background runs]({{ site.baseurl }}{% link docs/apps/assistant/conversations.md %}) · One window per conversation, the list of runs, Stop, docking and what happens when a background run needs you.
 - [Claude Code, Codex and n8n agents]({{ site.baseurl }}{% link docs/apps/assistant/subscription-agents.md %}) · Use an agent that runs on your own subscription, and create the login it needs.
+- [Saving findings to workspace memory]({{ site.baseurl }}{% link docs/apps/assistant/workspace-memory.md %}) · For writers: preview what an assistant found and save it to the workspace's agent memory, where every member's assistants can use it.
 - [Set up assistants]({{ site.baseurl }}{% link docs/apps/identity.md %}#assistants) · For administrators: add assistants and workflow hooks in Identity.
 
 ## How to use Assistant

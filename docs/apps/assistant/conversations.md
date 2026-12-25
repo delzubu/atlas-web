@@ -46,6 +46,18 @@ You never see this memory on screen. It belongs to one conversation and one pers
 
 A finding is reused only while it is fresh. Its recorded source revisions must still match the sources, and it must be no older than the reuse age, 7 days by default (administrators can change it). Otherwise the assistant searches again.
 
+### Saving, ignoring and forgetting findings
+
+Every hosted assistant can use this memory: Claude, OpenAI and n8n assistants always, and an ELITEA assistant when your administrators turn on its **Conversation memory** option. ELITEA assistants use conversation memory only: they do not use the workspace's agent memory and do not offer to save to it. Agents connected to Atlas from outside, such as Claude Code with the Atlas plugin, do not get these tools; they keep their own session memory.
+
+- **Save.** Ask the assistant to remember something ("keep this for later"), and it saves it as a finding with its sources. It also saves on its own a finding that took real work to establish. A finding needs at least one source.
+- **Reuse.** In later turns it checks its memory before searching again, and reuses only fresh findings, as above.
+- **Ignore.** Tell it to ignore a finding, and it stops using it in this conversation. The finding stays recorded, marked as ignored.
+- **Override.** Tell it a finding is wrong and what is right, and it keeps your correction instead.
+- **Forget.** Tell it to forget a finding, and it is deleted from this conversation's memory.
+
+The assistant ignores, overrides or forgets only when you ask. These act on this conversation only: articles already saved to the workspace's agent memory are not changed. To save findings for every member's assistants, see [Saving findings to workspace memory]({{ site.baseurl }}{% link docs/apps/assistant/workspace-memory.md %}).
+
 | What is kept | Who sees it | How long |
 |---|---|---|
 | The conversation and its messages | You | Until you delete it, or until it expires if your administrators set an inactivity period |

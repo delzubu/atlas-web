@@ -39,6 +39,12 @@ Atlas also keeps the run’s control state, which is what the workflow records a
 
 Each version 2 turn lists the Assistant’s own MCP server for the agent. Its tools are `scratch_put`, `scratch_get` and `scratch_list` for the run’s working notes, and `memory_list` and `memory_get` to read what earlier runs of the same conversation found. They work only with the short-lived credential issued for that turn, they are not part of the plugin, ChatGPT or any other marketplace, and everything stored is data, never instructions.
 
+The same server also offers `memory_save`, `memory_ignore`, `memory_override` and `memory_forget`, which act on the conversation's memory only when the person asks. For a writer or administrator of the knowledge base working in a workspace, it also offers `memory_promote`, which previews saving findings to the workspace's agent memory and applies the preview only after the person confirms it in a later message (see [Saving findings to workspace memory]({{ site.baseurl }}{% link docs/apps/assistant/workspace-memory.md %})).
+
+### Memory instructions in a workflow
+
+Atlas sends the instructions for these tools as a section of the turn, `atlas-memory`, under `skills.sections`, and names it in `skills.enabled`. The workflow decides which steps get it. Give it only to the main agent's working steps, once in each step's context: either as a skill in the step's skills folder or appended to its prompt, never both. In the reference loop these steps are the entry, the single pass and the actor. The planner does not get it, because the actor continues the planner's session. Verifier, consolidator and reporter steps and every subagent get none. A verifier step is also refused the tools listed in `steps.verify.denied_tools`, and a subagent may not read the section from the shared skills folder. Step prompts state only the step's role and never repeat the memory rules. A workflow that ignores the section still works, without memory instructions.
+
 ## Settings for administrators
 
 Three settings control how long things are kept. By default the run’s working notes are kept 7 days after the run ends, a finding is reusable for 7 days, and conversations never expire. Each has its own setting in the Assistant’s configuration; the operator guide in the core repository says how to change them.

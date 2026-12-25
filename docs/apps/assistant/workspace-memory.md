@@ -2,7 +2,7 @@
 title: Saving findings to workspace memory
 parent: Assistant
 grand_parent: Core
-nav_order: 3
+nav_order: 4
 permalink: /docs/apps/assistant/workspace-memory/
 ---
 
